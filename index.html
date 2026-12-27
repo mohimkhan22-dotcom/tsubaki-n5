@@ -46,6 +46,7 @@ button[aria-pressed=true]{background:var(--leaf);color:var(--bg);border-color:va
 </div>
 <script src="lessons-1.js"></script>
 <script src="lessons-2.js"></script>
+<script src="lessons-3.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 let U,tm;
@@ -63,7 +64,7 @@ const R="a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne n
 const H="あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもや-ゆ-よらりるれろわ---をん";
 const K="アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤ-ユ-ヨラリルレロワ---ヲン";
 
-const SOON="সাধারণ (plain) ভঙ্গি;と思います;noun-এর আগে বাক্য;とき ও と;くれます;たら ও ても".split(';');
+const SOON=[];
 const rows=s=>s.split(';').map(x=>x.split('|'));
 const W=L.map(l=>rows(l.w));
 const V=W.flat();
@@ -102,10 +103,10 @@ kana(){main.innerHTML=`<div class="row"><button data-s="H" aria-pressed="${scrip
 home(){const c=L.filter((l,n)=>done[n]).length;main.innerHTML='<div class="tiles">'+[['lessons','📖','Lessons','২৫টি অধ্যায়'],['kana','🔤','Kana','হিরাগানা ও কাতাকানা'],['kanji','🈶','Kanji','N5 Kanji'],['vocab','📚','Vocabulary','শব্দ শেখা'],['grammar','📝','Grammar','বাংলায় ব্যাখ্যা'],['listen','🎧','Listening','শোনার অনুশীলন'],['talk','🎤','Speaking','কথা বলার অনুশীলন'],['reading','✍️','Reading','পড়ার অনুশীলন'],['mock','📋','Mock Test','পরীক্ষার প্রস্তুতি'],['review','🔁','ভুলের খাতা',miss().length+'টি প্রশ্ন বাকি'],['progress','📊','My Progress',c+' / ২৫ lesson শেষ']].map((x,n)=>`<button class="c${n}" data-t="${x[0]}"><i>${x[1]}</i><b>${x[2]}</b><small>${x[3]}</small></button>`).join('')+'</div><button id="vtest">🔊 শব্দ পরীক্ষা</button>'},
 vocab(){main.innerHTML='<h2>শব্দ শেখা</h2><p class="mute">শব্দে চাপ দিলে উচ্চারণ শোনা যাবে।</p><button data-t="quiz">সব শব্দের কুইজ দিন</button>'+L.map((l,n)=>`<h2>Lesson ${n+1}: ${l.t}</h2>`+W[n].map(w=>`<button class="line" data-say="${w[1]}"><span class="ja">${w[0]}</span>　${bn(w[1])}<small><span class="ja">${w[1]}</span> · ${w[2]}</small></button>`).join('')).join('')},
 listen(){ex('l')},
-mock(){ex('m')},
-progress(){const c=L.filter((l,n)=>done[n]).length;let m=0;try{m=+localStorage.getItem('mock')||0}catch(e){}main.innerHTML=`<h2>নিজের অগ্রগতি</h2><div class="box"><p>Lesson শেষ: <b>${c}</b> / ২৫</p><progress max="25" value="${c}"></progress></div><div class="box"><p>Mock Test-এর সেরা ফল: <b>${m}</b> / ২০</p><progress max="20" value="${m}"></progress></div><p class="mute">এই হিসাব শুধু আপনার এই ফোন বা browser-এ থাকে।</p>`},
+mock(){ex(E&&E.kind=='f'?'f':'m')},
+progress(){const c=L.filter((l,n)=>done[n]).length;let m=0,g=0;try{m=+localStorage.getItem('mock')||0;g=+localStorage.getItem('mock50')||0}catch(e){}main.innerHTML=`<h2>নিজের অগ্রগতি</h2><div class="box"><p>Lesson শেষ: <b>${c}</b> / ২৫</p><progress max="25" value="${c}"></progress></div><div class="box"><p>Mock Test-এর সেরা ফল: <b>${m}</b> / ২০</p><progress max="20" value="${m}"></progress></div><div class="box"><p>পুরো Mock Test-এর সেরা ফল: <b>${g}</b> / ৫০</p><progress max="50" value="${g}"></progress></div><p class="mute">এই হিসাব শুধু আপনার এই ফোন বা browser-এ থাকে।</p>`},
 grammar(){main.innerHTML='<h2>ব্যাকরণ</h2><p class="mute">lesson-এ চাপ দিয়ে খুলুন।</p>'+L.map((l,n)=>`<details class="box"><summary>Lesson ${n+1}: ${l.t}</summary>`+l.g.map(g=>`<h2 class="ja" style="color:var(--red)">${g[0]}</h2><p>${g[1]}</p><button class="line" data-say="${g[2]}"><span class="ja">${g[2]}</span><small>${g[3]}</small></button>`).join('')+'</details>').join('')},
-kanji(){const seen=new Map();L.forEach(l=>rows(l.k).forEach(k=>seen.has(k[0])||seen.set(k[0],k)));main.innerHTML=`<h2>N5 Kanji (${seen.size}টি)</h2><p class="mute">Lesson ১-১৯-এর কানজি। চাপ দিলে উচ্চারণ শোনা যাবে।</p><div class="grid">`+[...seen.values()].map(k=>tile(k[0],k[1]+'<br>'+k[2],k[1])).join('')+'</div>'},
+kanji(){const seen=new Map();L.forEach(l=>rows(l.k).forEach(k=>seen.has(k[0])||seen.set(k[0],k)));main.innerHTML=`<h2>N5 Kanji (${seen.size}টি)</h2><p class="mute">Lesson ১-২৫-এর কানজি। চাপ দিলে উচ্চারণ শোনা যাবে।</p><div class="grid">`+[...seen.values()].map(k=>tile(k[0],k[1]+'<br>'+k[2],k[1])).join('')+'</div>'},
 reading(){main.innerHTML='<h2>পড়ার অনুশীলন</h2><p class="mute">পড়ে প্রশ্নের উত্তর দিন।</p>'+READ.map((r,n)=>`<div class="box"><p class="ja">${r[0]}</p><p><b>${r[1]}</b></p><div class="opts">${r[2].map((o,m)=>`<button data-rd="${n}" data-m="${m}">${o}</button>`).join('')}</div><p class="mute" hidden>অনুবাদ: ${r[4]}</p></div>`).join('')},
 review(){const m=miss();RV=null;if(!m.length){main.innerHTML='<h2>ভুলের খাতা</h2><div class="box"><p>এখন কোনো ভুল জমা নেই। কুইজ বা পরীক্ষায় ভুল হলে প্রশ্নটা এখানে আসবে।</p></div>';return}
 const item=m[0],o=mix([item.ans,...mix([...new Set(answerPool(item.ans))].filter(x=>x!=item.ans)).slice(0,3)]);RV={item,right:o.indexOf(item.ans),done:false};
@@ -123,7 +124,7 @@ main.innerHTML=h+'</div>'},
 quiz(){const a=V[Math.random()*V.length|0];const o=[a];while(o.length<4){const x=V[Math.random()*V.length|0];if(!o.includes(x))o.push(x)}o.sort(()=>Math.random()-.5);q={a,o,done:false};
 main.innerHTML=`<h2>স্কোর ${score} / ${total} <span class="mute">সর্বোচ্চ সঠিক: ${best}</span></h2><div class="box"><div class="big ja">${a[0]}</div><div class="opts">${o.map((x,n)=>`<button data-o="${n}">${x[2]}</button>`).join('')}</div></div><div class="row"><button id="again">পরের প্রশ্ন</button></div>`}
 };
-function cur(){const h=location.hash.slice(1);return Object.hasOwn(tabs,h)?h:/^lesson-([1-9]|1[0-9])$/.test(h)?'lesson':'home'}
+function cur(){const h=location.hash.slice(1);return Object.hasOwn(tabs,h)?h:/^lesson-([1-9]|1[0-9]|2[0-5])$/.test(h)?'lesson':'home'}
 function render(){const c=cur();if(c=='lesson'){const n=+location.hash.slice(8)-1;if(n!=ln){ln=n;part='w';i=0;open=false}}$('nav').innerHTML=Object.entries(tabs).filter(([k])=>["home","lessons","kana","join"].includes(k)).map(([k,v])=>`<button data-t="${k}" aria-pressed="${k==c||(c=='lesson'&&k=='lessons')}">${v}</button>`).join('');views[c]()}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 if(d.t){location.hash=d.t}else if(d.l){ln=+d.l;part='w';i=0;open=false;location.hash='lesson-'+(ln+1)}else if(d.p){part=d.p;i=0;open=false;if(part=='l'||part=='q')start();render()}
@@ -139,13 +140,13 @@ main.querySelector('h2').firstChild.textContent=`স্কোর ${score} / ${to
 let E=null,tick=0;
 const sent=()=>L.flatMap(l=>l.c.map(c=>[c[0],c[1]]).concat(l.g.map(g=>[g[2],g[3]])));
 function qs(pool,num){return mix(pool).slice(0,num).map(p=>{const o=mix([p[1],...mix([...new Set(pool.map(x=>x[1]))].filter(x=>x!=p[1])).slice(0,3)]);return{ask:p[0],o,right:o.indexOf(p[1])}})}
-function ex(kind){if(!E||E.kind!=kind){clearInterval(tick);E=null;main.innerHTML=kind=='l'?'<h2>শুনে অনুশীলন</h2><p>১০টি জাপানি বাক্য শুনে সঠিক অর্থ বেছে নিন।</p><button data-go="l">শুরু করুন</button>':'<h2>Mock Test</h2><p>২০টি প্রশ্ন, সময় ১০ মিনিট। শব্দ, বাক্য ও কানজি।</p><p class="mute">এটি Lesson ১-১৯ থেকে বানানো অনুশীলন; আসল JLPT-র format নয়।</p><button data-go="m">পরীক্ষা শুরু করুন</button>';return}
-if(E.n>=E.list.length||E.over){clearInterval(tick);if(kind=='m'){try{if(E.score>(+localStorage.getItem('mock')||0))localStorage.setItem('mock',E.score)}catch(e){}}
+function ex(kind){if(!E||E.kind!=kind){clearInterval(tick);E=null;main.innerHTML=kind=='l'?'<h2>শুনে অনুশীলন</h2><p>১০টি জাপানি বাক্য শুনে সঠিক অর্থ বেছে নিন।</p><button data-go="l">শুরু করুন</button>':'<h2>Mock Test</h2><p>২০টি প্রশ্ন, সময় ১০ মিনিট। শব্দ, বাক্য ও কানজি।</p><p class="mute">এটি Lesson ১-২৫ থেকে বানানো অনুশীলন; আসল JLPT-র format নয়।</p><button data-go="m">ছোট পরীক্ষা শুরু করুন</button><h2>পুরো Mock Test</h2><p>৫০টি প্রশ্ন, সময় ৩০ মিনিট।</p><button data-go="f">পুরো পরীক্ষা শুরু করুন</button>';return}
+if(E.n>=E.list.length||E.over){clearInterval(tick);if(kind!='l'){const key=kind=='f'?'mock50':'mock';try{if(E.score>(+localStorage.getItem(key)||0))localStorage.setItem(key,E.score)}catch(e){}}
 main.innerHTML=`<div class="box"><p class="big">${E.score} / ${E.list.length}</p><p style="text-align:center">${E.over?'সময় শেষ।':'শেষ হয়েছে।'}</p><div class="row"><button data-go="${kind}">আবার দিন</button></div></div>`;return}
 const x=E.list[E.n];main.innerHTML=`<p class="mute">প্রশ্ন ${E.n+1} / ${E.list.length}<span id="clock"></span></p><div class="box">${kind=='l'?`<div class="row"><button data-say="${x.ask}">▶ শুনুন</button></div>`:`<div class="ja" style="font-size:1.6rem;text-align:center;margin-bottom:12px">${x.ask}</div>`}<div class="opts">${x.o.map((o,n)=>`<button data-x="${n}">${o}</button>`).join('')}</div></div><div class="row"><button id="xn" hidden>পরের প্রশ্ন</button></div>`;clock()}
-function clock(){const c=$('clock');if(!c||!E||E.kind!='m')return;const s=Math.max(0,Math.ceil((E.end-Date.now())/1000));c.textContent=` · বাকি সময় ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(!s){E.over=true;ex('m')}}
+function clock(){const c=$('clock');if(!c||!E||E.kind=='l')return;const s=Math.max(0,Math.ceil((E.end-Date.now())/1000));c.textContent=` · বাকি সময় ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(!s){E.over=true;ex(E.kind)}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-if(d.go){clearInterval(tick);const list=d.go=='l'?qs(sent(),10):mix([...qs(V.map(w=>[w[0],w[2]]),10),...qs(sent(),5),...qs(L.flatMap(l=>rows(l.k)).map(k=>[k[0],k[1]]),5)]);E={kind:d.go,list,n:0,score:0,done:false,end:Date.now()+600000};if(d.go=='m')tick=setInterval(clock,1000);ex(d.go)}
+if(d.go){clearInterval(tick);const list=d.go=='l'?qs(sent(),10):mix([...qs(V.map(w=>[w[0],w[2]]),d.go=='f'?25:10),...qs(sent(),d.go=='f'?15:5),...qs(L.flatMap(l=>rows(l.k)).map(k=>[k[0],k[1]]),d.go=='f'?10:5)]);E={kind:d.go,list,n:0,score:0,done:false,end:Date.now()+(d.go=='f'?1800000:600000)};if(d.go!='l')tick=setInterval(clock,1000);ex(d.go)}
 else if(d.x&&E&&!E.done){E.done=true;const x=E.list[E.n];if(+d.x==x.right)E.score++;else b.className='no';main.querySelector(`[data-x="${x.right}"]`).className='ok';$('xn').hidden=false}
 else if(b.id=='xn'){E.n++;E.done=false;ex(E.kind)}});
 addEventListener('hashchange',()=>{clearInterval(tick);E=null;scrollTo(0,0)});
