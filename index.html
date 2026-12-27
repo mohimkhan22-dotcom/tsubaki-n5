@@ -5,7 +5,7 @@
 <style>body{margin:0}*{box-sizing:border-box}[hidden]{display:none!important}.brand{display:flex;gap:12px;align-items:center;border-bottom:3px solid #d4a52c;padding-bottom:12px;margin-bottom:10px}.brand img{border-radius:50%;flex:none}.brand div{min-width:0}.brand h1{font:700 1.5rem/1.2 Georgia,serif}.brand p{font-size:.85rem;line-height:1.4}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.tiles button{text-align:left;padding:16px;border-radius:16px;display:grid;gap:4px;border:0}.tiles i{font-style:normal;font-size:1.7rem}.tiles b{font-size:1.1rem}.tiles small{color:var(--mute)}
 .c0{--t:#4a6cd4}.c1{--t:#2f9e5b}.c2{--t:#d4a52c}.c3{--t:#c4161c}.c4{--t:#8a5cd0}.c5{--t:#2a8a9e}.tiles button{background:color-mix(in srgb,var(--t) 14%,var(--card))}progress{width:100%;accent-color:var(--leaf)}
-.c6{--t:#c2557a}.c7{--t:#b56a2c}.c8{--t:#5b7a2e}.c9{--t:#5566aa}summary{cursor:pointer;font-weight:600}
+.c6{--t:#c2557a}.c7{--t:#b56a2c}.c8{--t:#5b7a2e}.c9{--t:#5566aa}.c10{--t:#2f8f7a}summary{cursor:pointer;font-weight:600}
 .brand{flex-wrap:wrap;background:#1c2759;border-radius:16px;padding:16px;border:0}.brand h1,.brand h1 span{color:#fff}.brand p{color:#ecd596}.brand .wel{flex-basis:100%;border-top:1px solid #d4a52c;padding-top:10px}.brand .wel p{color:#fff}.brand .wel b{font-size:1.15rem}
 #note{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));margin:0;padding:12px;border-radius:10px;background:var(--fg);color:var(--bg);z-index:20}#vtest{width:100%;margin-top:12px}
 </style>
@@ -145,7 +145,7 @@ else{o+=c=='～'?'~':c=='？'?'?':c;v=''}}
 return o}
 const TALK=[["お名前は何ですか。","ওনামাএ ওয়া নান দেসু কা","আপনার নাম কী?","リナと申します。","রিনা তো মোশিমাসু","আমার নাম রিনা।"],["お国はどちらですか。","ওকুনি ওয়া দোচিরা দেসু কা","আপনার দেশ কোথায়?","バングラデシュです。","বাংগুরাদেশু দেসু","বাংলাদেশ।"],["おいくつですか。","ওইকুৎসু দেসু কা","আপনার বয়স কত?","二十三歳です。","নিজূসানসাই দেসু","তেইশ বছর।"],["どうして日本へ行きたいですか。","দোওশিতে নিহোন এ ইকিতাই দেসু কা","কেন জাপানে যেতে চান?","日本の技術を勉強したいです。","নিহোন নো গিজুৎসু ও বেনকিও শিতাই দেসু","জাপানের প্রযুক্তি শিখতে চাই।"],["体は丈夫ですか。","কারাদা ওয়া জোওবু দেসু কা","আপনার স্বাস্থ্য কি ভালো?","はい、丈夫です。","হাই, জোওবু দেসু","হ্যাঁ, ভালো।"],["何か質問はありますか。","নানি কা শিৎসুমোন ওয়া আরিমাসু কা","কোনো প্রশ্ন আছে?","仕事の時間を教えてください。","শিগোতো নো জিকান ও ওশিএতে কুদাসাই","কাজের সময়টা বলবেন।"]];
 const WORK=rows("現場|げんば|কাজের site;安全|あんぜん|নিরাপত্তা;危ない|あぶない|বিপজ্জনক;注意|ちゅうい|সাবধান;ヘルメット|ヘルメット|হেলমেট;安全帯|あんぜんたい|safety belt;足場|あしば|মাচা (scaffolding);道具|どうぐ|যন্ত্রপাতি;材料|ざいりょう|কাঁচামাল;掃除|そうじ|পরিষ্কার করা;休憩|きゅうけい|বিরতি;残業|ざんぎょう|ওভারটাইম;おはようございます|おはようございます|সুপ্রভাত;お疲れ様です|おつかれさまです|কাজের শেষে বা দেখা হলে সৌজন্য;わかりました|わかりました|বুঝেছি;もう一度お願いします|もういちどおねがいします|আরেকবার বলবেন");
-const tabs={home:"হোম",lessons:"লেসন",vocab:"শব্দ",listen:"শোনা",mock:"পরীক্ষা",progress:"অগ্রগতি",grammar:"ব্যাকরণ",kanji:"কানজি",reading:"পড়া",kana:"কানা",talk:"কথা ও কাজ",join:"ভর্তি",quiz:"সব শব্দের কুইজ"};
+const tabs={home:"হোম",lessons:"লেসন",vocab:"শব্দ",listen:"শোনা",mock:"পরীক্ষা",progress:"অগ্রগতি",review:"ভুলের খাতা",grammar:"ব্যাকরণ",kanji:"কানজি",reading:"পড়া",kana:"কানা",talk:"কথা ও কাজ",join:"ভর্তি",quiz:"সব শব্দের কুইজ"};
 let script=H,i=0,open=false,q,score=0,total=0,best=0;
 try{best=+localStorage.getItem('best')||0}catch(e){}
 const main=$('main');
@@ -164,7 +164,7 @@ const READ=[
 ["わたしの町は静かです。大きいスーパーはありません。でも、とてもいい町です。","শহরটা কেমন?",["জমজমাট","শান্ত","খুব বড়"],1,"আমার শহর শান্ত। বড় সুপারমার্কেট নেই। তবে খুব ভালো শহর।"]];
 const views={
 kana(){main.innerHTML=`<div class="row"><button data-s="H" aria-pressed="${script==H}">হিরাগানা</button><button data-s="K" aria-pressed="${script==K}">কাতাকানা</button></div><h2>৪৬টি মূল অক্ষর</h2><div class="grid">${[...script].map((c,n)=>c=='-'?'<span></span>':tile(c,R[n])).join('')}</div>`},
-home(){const c=L.filter((l,n)=>done[n]).length;main.innerHTML='<div class="tiles">'+[['lessons','📖','Lessons','২৫টি অধ্যায়'],['kana','🔤','Kana','হিরাগানা ও কাতাকানা'],['kanji','🈶','Kanji','N5 Kanji'],['vocab','📚','Vocabulary','শব্দ শেখা'],['grammar','📝','Grammar','বাংলায় ব্যাখ্যা'],['listen','🎧','Listening','শোনার অনুশীলন'],['talk','🎤','Speaking','কথা বলার অনুশীলন'],['reading','✍️','Reading','পড়ার অনুশীলন'],['mock','📋','Mock Test','পরীক্ষার প্রস্তুতি'],['progress','📊','My Progress',c+' / ২৫ lesson শেষ']].map((x,n)=>`<button class="c${n}" data-t="${x[0]}"><i>${x[1]}</i><b>${x[2]}</b><small>${x[3]}</small></button>`).join('')+'</div><button id="vtest">🔊 শব্দ পরীক্ষা</button>'},
+home(){const c=L.filter((l,n)=>done[n]).length;main.innerHTML='<div class="tiles">'+[['lessons','📖','Lessons','২৫টি অধ্যায়'],['kana','🔤','Kana','হিরাগানা ও কাতাকানা'],['kanji','🈶','Kanji','N5 Kanji'],['vocab','📚','Vocabulary','শব্দ শেখা'],['grammar','📝','Grammar','বাংলায় ব্যাখ্যা'],['listen','🎧','Listening','শোনার অনুশীলন'],['talk','🎤','Speaking','কথা বলার অনুশীলন'],['reading','✍️','Reading','পড়ার অনুশীলন'],['mock','📋','Mock Test','পরীক্ষার প্রস্তুতি'],['review','🔁','ভুলের খাতা',miss().length+'টি প্রশ্ন বাকি'],['progress','📊','My Progress',c+' / ২৫ lesson শেষ']].map((x,n)=>`<button class="c${n}" data-t="${x[0]}"><i>${x[1]}</i><b>${x[2]}</b><small>${x[3]}</small></button>`).join('')+'</div><button id="vtest">🔊 শব্দ পরীক্ষা</button>'},
 vocab(){main.innerHTML='<h2>শব্দ শেখা</h2><p class="mute">শব্দে চাপ দিলে উচ্চারণ শোনা যাবে।</p><button data-t="quiz">সব শব্দের কুইজ দিন</button>'+L.map((l,n)=>`<h2>Lesson ${n+1}: ${l.t}</h2>`+W[n].map(w=>`<button class="line" data-say="${w[1]}"><span class="ja">${w[0]}</span>　${bn(w[1])}<small><span class="ja">${w[1]}</span> · ${w[2]}</small></button>`).join('')).join('')},
 listen(){ex('l')},
 mock(){ex('m')},
@@ -172,6 +172,9 @@ progress(){const c=L.filter((l,n)=>done[n]).length;let m=0;try{m=+localStorage.g
 grammar(){main.innerHTML='<h2>ব্যাকরণ</h2><p class="mute">lesson-এ চাপ দিয়ে খুলুন।</p>'+L.map((l,n)=>`<details class="box"><summary>Lesson ${n+1}: ${l.t}</summary>`+l.g.map(g=>`<h2 class="ja" style="color:var(--red)">${g[0]}</h2><p>${g[1]}</p><button class="line" data-say="${g[2]}"><span class="ja">${g[2]}</span><small>${g[3]}</small></button>`).join('')+'</details>').join('')},
 kanji(){const seen=new Map();L.forEach(l=>rows(l.k).forEach(k=>seen.has(k[0])||seen.set(k[0],k)));main.innerHTML=`<h2>N5 Kanji (${seen.size}টি)</h2><p class="mute">Lesson ১-১৩-এর কানজি। চাপ দিলে উচ্চারণ শোনা যাবে।</p><div class="grid">`+[...seen.values()].map(k=>tile(k[0],k[1]+'<br>'+k[2],k[1])).join('')+'</div>'},
 reading(){main.innerHTML='<h2>পড়ার অনুশীলন</h2><p class="mute">পড়ে প্রশ্নের উত্তর দিন।</p>'+READ.map((r,n)=>`<div class="box"><p class="ja">${r[0]}</p><p><b>${r[1]}</b></p><div class="opts">${r[2].map((o,m)=>`<button data-rd="${n}" data-m="${m}">${o}</button>`).join('')}</div><p class="mute" hidden>অনুবাদ: ${r[4]}</p></div>`).join('')},
+review(){const m=miss();RV=null;if(!m.length){main.innerHTML='<h2>ভুলের খাতা</h2><div class="box"><p>এখন কোনো ভুল জমা নেই। কুইজ বা পরীক্ষায় ভুল হলে প্রশ্নটা এখানে আসবে।</p></div>';return}
+const item=m[0],o=mix([item.ans,...mix([...new Set(answerPool(item.ans))].filter(x=>x!=item.ans)).slice(0,3)]);RV={item,right:o.indexOf(item.ans),done:false};
+main.innerHTML=`<h2>ভুলের খাতা</h2><p class="mute">বাকি ${m.length}টি। সঠিক উত্তর দিলে তালিকা থেকে মুছে যাবে।</p><div class="box"><div class="ja" style="font-size:1.6rem;text-align:center">${item.ask}</div><div class="row" style="margin-bottom:12px"><button data-say="${item.ask}">শুনুন</button></div><div class="opts">${o.map((x,n)=>`<button data-rv="${n}">${x}</button>`).join('')}</div></div><div class="row"><button id="rn" hidden>পরের প্রশ্ন</button></div>`},
 talk(){main.innerHTML='<h2>ইন্টারভিউ practice</h2><p class="mute">লাইনে চাপ দিয়ে শুনুন, তারপর নিজের তথ্য দিয়ে বলুন।</p>'+TALK.map(x=>`<div class="box"><button class="line" data-say="${x[0]}"><span class="ja">${x[0]}</span><small>${x[1]}<br>${x[2]}</small></button><button class="line" data-say="${x[3]}"><span class="ja">${x[3]}</span><small>${x[4]}<br>${x[5]}</small></button></div>`).join('')+'<h2>Construction site-এর শব্দ</h2><div class="path">'+WORK.map(w=>`<button class="line" data-say="${w[1]}"><span><span class="ja">${w[0]}</span>　${bn(w[1])}<br><small class="mute">${w[2]}</small></span></button>`).join('')+'</div>'},
 join(){main.innerHTML='<h2>TSUBAKI EDUCATION-এ ভর্তি</h2><div class="box"><p><b>কোর্স:</b> জাপানি ভাষা N5 ও N4</p><p><b>শুরু:</b> January 2027, বাংলাদেশে</p><p><b>Class-এর সময়:</b> শীঘ্রই জানানো হবে</p><p><b>Fee:</b> শীঘ্রই জানানো হবে</p><p><b>যোগাযোগ:</b> যিনি আপনাকে এই link পাঠিয়েছেন, তাকে message দিন।</p></div>'},
 lessons(){const c=L.filter((l,n)=>done[n]).length;main.innerHTML=`<div class="box" style="margin-top:14px"><p>আপনার অগ্রগতি: ২৫টির মধ্যে <b>${c}</b>টি lesson শেষ</p><progress max="25" value="${c}" style="width:100%;accent-color:var(--leaf)"></progress></div>`+'<h2>N5 পথ: ২৫টি lesson</h2><p class="mute">Minna no Nihongo 初級 I-এর grammar ক্রম অনুসারে। উদাহরণ নিজস্ব; এটি বইটির official app নয়।</p><div class="path">'+L.map((l,n)=>`<button data-l="${n}"><b>${n+1}</b><span>${l.t}</span>${done[n]?'✓ শেষ':'›'}</button>`).join('')+SOON.map((t,n)=>`<button disabled><b>${n+L.length+1}</b><span>${t}</span><small>শীঘ্রই</small></button>`).join('')+'</div>'},
@@ -212,5 +215,18 @@ else if(d.x&&E&&!E.done){E.done=true;const x=E.list[E.n];if(+d.x==x.right)E.scor
 else if(b.id=='xn'){E.n++;E.done=false;ex(E.kind)}});
 addEventListener('hashchange',()=>{clearInterval(tick);E=null;scrollTo(0,0)});
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-rd]');if(!b)return;const box=b.closest('.box'),r=READ[b.dataset.rd];if(box.dataset.done)return;box.dataset.done=1;if(+b.dataset.m!=r[3])b.className='no';box.querySelector(`[data-m="${r[3]}"]`).className='ok';box.querySelector('[hidden]').hidden=false});
+const miss=()=>{try{const m=JSON.parse(localStorage.getItem('wrong'));return Array.isArray(m)?m:[]}catch(e){return[]}};
+const keep=m=>{try{localStorage.setItem('wrong',JSON.stringify(m.slice(-200)))}catch(e){}};
+function addMiss(ask,ans){keep([...miss().filter(x=>x.ask!=ask||x.ans!=ans),{ask,ans}])}
+let RV=null;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.a&&t&&!t.done){const x=t.list[t.n];if(+d.a!=x.right)addMiss(x.ask,x.o[x.right])}
+else if(d.x&&E&&!E.done){const x=E.list[E.n];if(+d.x!=x.right)addMiss(x.ask,x.o[x.right])}
+else if(d.o&&q&&!q.done&&q.o[d.o]!=q.a)addMiss(q.a[0],q.a[2])},true);
+function answerPool(a){const k=L.flatMap(l=>rows(l.k)),s=sent().map(x=>x[1]),w=V.map(x=>x[2]).concat(k.map(x=>x[2]));
+return !/[ঀ-৿]/.test(a)?k.map(x=>x[1]):s.includes(a)?s:w}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.rv&&RV&&!RV.done){RV.done=true;const ok=+b.dataset.rv==RV.right,rest=miss().filter(x=>x.ask!=RV.item.ask||x.ans!=RV.item.ans);keep(ok?rest:[...rest,RV.item]);if(!ok)b.className='no';main.querySelector(`[data-rv="${RV.right}"]`).className='ok';$('rn').hidden=false}
+else if(b.id=='rn')views.review()});
 addEventListener('hashchange',render);render();
 </script>
