@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="bn">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}*{box-sizing:border-box}[hidden]{display:none!important}</style>
+<title>TSUBAKI জাপানি পাঠশালা</title>
+<meta name="claude:search" content="বাংলায় JLPT N5 জাপানি শেখার ছোট সাইট। কানা, শব্দ, ব্যাকরণ, কানজি ও কুইজ অনুশীলন করা যায়। A Japanese learning app for Bengali speakers.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+/* layout: header, wrapping tab bar, one panel at a time */
+:root{--bg:#f6f8f6;--card:#fff;--fg:#14251d;--mute:#5b6b63;--line:#d5ded8;--leaf:#1f5c43;--red:#c22f4e;--ok:#d8f0e0;--no:#f9dde2}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1814;--card:#17241e;--fg:#e8f0eb;--mute:#9db0a6;--line:#2b3d34;--leaf:#7fc7a4;--red:#f07a91;--ok:#1d4a31;--no:#55242f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1814;--card:#17241e;--fg:#e8f0eb;--mute:#9db0a6;--line:#2b3d34;--leaf:#7fc7a4;--red:#f07a91;--ok:#1d4a31;--no:#55242f;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 'Hind Siliguri',sans-serif}
+.wrap{max-width:720px;margin:auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{margin:0;color:var(--leaf);font-size:1.7rem}h1 span{color:var(--red)}h2{font-size:1.15rem;margin:20px 0 10px}
+p{margin:4px 0}.mute{color:var(--mute)}.ja{font-family:'Zen Maru Gothic',sans-serif}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 14px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--red)}
+button[aria-pressed=true]{background:var(--leaf);color:var(--bg);border-color:var(--leaf)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.grid button{padding:8px 0;line-height:1.2}.grid b{display:block;font-size:1.6rem}.grid small{color:var(--mute)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:10px}
+.big{font-size:2.4rem;text-align:center;margin:8px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.opts{display:grid;gap:8px}.opts .ok{background:var(--ok)}.opts .no{background:var(--no)}
+.path{display:grid;gap:8px}.path button{display:flex;gap:12px;align-items:center;text-align:left;width:100%}.path b{color:var(--red);min-width:2ch;font-size:1.3rem}.path button:disabled{opacity:.6;cursor:default}
+.path span{flex:1;min-width:0}.line{display:block;width:100%;text-align:left;margin-bottom:6px}.line small{display:block;color:var(--mute)}
+</style>
+<div class="wrap">
+<h1><span>椿</span> TSUBAKI জাপানি পাঠশালা</h1>
+<p class="mute">বাংলায় JLPT N5 অনুশীলন। যেকোনো অক্ষর বা বাক্যে চাপ দিলে উচ্চারণ শোনা যাবে (ফোনে জাপানি voice থাকলে)।</p>
+<nav id="nav"></nav>
+<main id="main"></main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const R="a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya - yu - yo ra ri ru re ro wa - - - wo n".split(' ');
+const H="あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもや-ゆ-よらりるれろわ---をん";
+const K="アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤ-ユ-ヨラリルレロワ---ヲン";
+
+const L=[
+{t:"নিজের পরিচয়",
+w:"わたし|わたし|আমি;あなた|あなた|আপনি;あの人|あのひと|ওই ব্যক্তি;みなさん|みなさん|আপনারা সবাই;先生|せんせい|শিক্ষক (অন্যকে সম্বোধনে);教師|きょうし|শিক্ষক (নিজের পেশা);学生|がくせい|ছাত্র;会社員|かいしゃいん|কোম্পানির কর্মী;社員|しゃいん|(কোনো কোম্পানির) কর্মী;銀行員|ぎんこういん|ব্যাংক কর্মী;医者|いしゃ|ডাক্তার;研究者|けんきゅうしゃ|গবেষক;大学|だいがく|বিশ্ববিদ্যালয়;病院|びょういん|হাসপাতাল;だれ|だれ|কে;～さい|さい|বয়স (বছর);何さい|なんさい|কত বছর বয়স;はい|はい|হ্যাঁ;いいえ|いいえ|না;日本|にほん|জাপান;バングラデシュ|バングラデシュ|বাংলাদেশ;～人|じん|(দেশের) মানুষ;～さん|さん|জনাব / মিস;お名前は？|おなまえは|আপনার নাম কী?;はじめまして|はじめまして|প্রথম পরিচয়ের অভিবাদন;どうぞよろしく|どうぞよろしく|পরিচিত হয়ে ভালো লাগল",
+g:[["N1 は N2 です","N1 হলো N2। は লেখা হয় \"ha\", পড়া হয় \"wa\"।","わたしは学生です。","আমি ছাত্র।"],["N1 は N2 じゃ ありません","না-বাচক। লেখায় ではありません-ও হয়।","わたしは医者じゃありません。","আমি ডাক্তার না।"],["～ですか","বাক্যের শেষে か দিলে প্রশ্ন।","リナさんは会社員ですか。","রিনা কি চাকরিজীবী?"],["N も","\"ও\" বোঝায়।","カリムさんも学生です。","করিমও ছাত্র।"],["N1 の N2","N1-এর N2।","わたしは大学の学生です。","আমি বিশ্ববিদ্যালয়ের ছাত্র।"]],
+k:"人|ひと|মানুষ;日|ひ|দিন / সূর্য;本|ほん|বই / মূল;学|がく|শেখা;生|せい|জীবন",
+c:[["はじめまして。リナです。","প্রথম দেখা, আমি রিনা।"],["はじめまして。田中です。お仕事は？","প্রথম দেখা, আমি তানাকা। আপনি কী করেন?"],["学生です。バングラデシュから来ました。","আমি ছাত্রী। বাংলাদেশ থেকে এসেছি।"],["そうですか。どうぞよろしく。","তাই নাকি। পরিচিত হয়ে ভালো লাগল।"]]},
+{t:"এটা, সেটা, ওটা",
+w:"これ|これ|এটা;それ|それ|সেটা;あれ|あれ|ওটা;この|この|এই;その|その|সেই;あの|あの|ওই;本|ほん|বই;辞書|じしょ|অভিধান;雑誌|ざっし|ম্যাগাজিন;新聞|しんぶん|খবরের কাগজ;ノート|ノート|খাতা;手帳|てちょう|ডায়েরি;名刺|めいし|ভিজিটিং কার্ড;カード|カード|কার্ড;鉛筆|えんぴつ|পেন্সিল;ボールペン|ボールペン|বলপেন;かぎ|かぎ|চাবি;時計|とけい|ঘড়ি;傘|かさ|ছাতা;かばん|かばん|ব্যাগ;テレビ|テレビ|টিভি;カメラ|カメラ|ক্যামেরা;車|くるま|গাড়ি;机|つくえ|টেবিল;いす|いす|চেয়ার;お土産|おみやげ|উপহার (ভ্রমণ থেকে আনা);何|なん|কী",
+g:[["これ / それ / あれ","বক্তার কাছে これ, শ্রোতার কাছে それ, দুজনের থেকে দূরে あれ।","これは辞書です。","এটা অভিধান।"],["この / その / あの + N","এগুলোর পরে noun বসে।","この傘はわたしのです。","এই ছাতাটা আমার।"],["そうです / 違います","noun-প্রশ্নের উত্তরে \"হ্যাঁ, তাই\" বা \"না\"।","はい、そうです。","হ্যাঁ, তাই।"],["S1 か、S2 か","দুটোর মধ্যে কোনটা।","これは本ですか、ノートですか。","এটা বই, না খাতা?"],["N1 の N2","বিষয় বা মালিকানা বোঝায়।","これは車の雑誌です。","এটা গাড়ির ম্যাগাজিন।"]],
+k:"車|くるま|গাড়ি;何|なに|কী;名|な|নাম;前|まえ|সামনে / আগে;手|て|হাত",
+c:[["これは何ですか。","এটা কী?"],["それは日本のお土産です。","সেটা জাপানের উপহার।"],["この傘はあなたのですか。","এই ছাতাটা কি আপনার?"],["いいえ、違います。","না, আমার না।"]]},
+{t:"কোথায় আর কত দাম",
+w:"ここ|ここ|এখানে;そこ|そこ|সেখানে;あそこ|あそこ|ওখানে;どこ|どこ|কোথায়;こちら|こちら|এদিকে (ভদ্র);どちら|どちら|কোন দিকে (ভদ্র);教室|きょうしつ|ক্লাসরুম;食堂|しょくどう|ক্যান্টিন;事務所|じむしょ|অফিস;会議室|かいぎしつ|মিটিং রুম;受付|うけつけ|রিসেপশন;部屋|へや|ঘর;トイレ|トイレ|টয়লেট;階段|かいだん|সিঁড়ি;エレベーター|エレベーター|লিফট;国|くに|দেশ;会社|かいしゃ|কোম্পানি;うち|うち|বাড়ি;電話|でんわ|ফোন;靴|くつ|জুতা;地下|ちか|বেসমেন্ট;～階|かい|তলা;～円|えん|ইয়েন;いくら|いくら|কত দাম;百|ひゃく|একশ;千|せん|হাজার;万|まん|দশ হাজার",
+g:[["ここ / そこ / あそこ は N です","জায়গা দেখানো।","ここは教室です。","এটা ক্লাসরুম।"],["N は place です","কোনো কিছু কোথায় আছে।","トイレはあそこです。","টয়লেট ওখানে।"],["どこ / どちら","কোথায়। どちら বেশি ভদ্র।","受付はどこですか。","রিসেপশন কোথায়?"],["N1 の N2","কোন দেশ বা কোম্পানির তৈরি।","これは日本の靴です。","এটা জাপানের জুতা।"],["いくら","দাম জানতে।","この時計はいくらですか。","এই ঘড়িটার দাম কত?"]],
+k:"円|えん|ইয়েন;百|ひゃく|একশ;千|せん|হাজার;万|まん|দশ হাজার;国|くに|দেশ",
+c:[["すみません。食堂はどこですか。","মাফ করবেন, ক্যান্টিন কোথায়?"],["地下一階です。","বেসমেন্টের প্রথম তলায়।"],["この靴はいくらですか。","এই জুতার দাম কত?"],["五千円です。","পাঁচ হাজার ইয়েন।"]]}
+];
+const SOON="সময় ও ক্রিয়ার ます রূপ;যাওয়া-আসা (へ);を দিয়ে কাজ;দেওয়া ও নেওয়া;い ও な adjective;পছন্দ, দক্ষতা, から;あります / います;গণনা ও সময়কাল;অতীত ও তুলনা;ほしい ও たい;て রূপ, てください;てもいいです;て দিয়ে বাক্য জোড়া;ない রূপ;Dictionary রূপ, できます;た রূপ, ことがあります;সাধারণ (plain) ভঙ্গি;と思います;noun-এর আগে বাক্য;とき ও と;くれます;たら ও ても".split(';');
+const rows=s=>s.split(';').map(x=>x.split('|'));
+const W=L.map(l=>rows(l.w));
+const V=W.flat();
+const tabs={home:"লেসন",kana:"কানা",quiz:"সব শব্দের কুইজ"};
+let script=H,i=0,open=false,q,score=0,total=0,best=0;
+try{best=+localStorage.getItem('best')||0}catch(e){}
+const main=$('main');
+const parts={w:'শব্দ',g:'ব্যাকরণ',k:'কানজি',c:'কথোপকথন',l:'শোনা',q:'কুইজ'};
+let ln=0,part='w',t,done={};try{done=JSON.parse(localStorage.getItem('done'))||{}}catch(e){}
+const mix=a=>{a=[...a];for(let n=a.length-1;n>0;n--){const j=Math.random()*(n+1)|0;[a[n],a[j]]=[a[j],a[n]]}return a};
+function start(){const pool=part=='l'?L[ln].c.map(c=>[c[0],c[1]]).concat(L[ln].g.map(g=>[g[2],g[3]])):W[ln].map(w=>[w[0],w[2]]);
+t={n:0,score:0,done:false,list:mix(pool).slice(0,part=='l'?5:10).map(p=>{const o=mix([p[1],...mix(pool.filter(x=>x[1]!=p[1]).map(x=>x[1])).slice(0,3)]);return{say:p[0],ask:p[0],o,right:o.indexOf(p[1])}})}}
+const tile=(c,s,t)=>`<button data-say="${t||c}"><b class="ja">${c}</b><small>${s}</small></button>`;
+const views={
+kana(){main.innerHTML=`<div class="row"><button data-s="H" aria-pressed="${script==H}">হিরাগানা</button><button data-s="K" aria-pressed="${script==K}">কাতাকানা</button></div><h2>৪৬টি মূল অক্ষর</h2><div class="grid">${[...script].map((c,n)=>c=='-'?'<span></span>':tile(c,R[n])).join('')}</div>`},
+home(){main.innerHTML='<h2>N5 পথ: ২৫টি lesson</h2><p class="mute">Minna no Nihongo 初級 I-এর grammar ক্রম অনুসারে। উদাহরণ নিজস্ব; এটি বইটির official app নয়।</p><div class="path">'+L.map((l,n)=>`<button data-l="${n}"><b>${n+1}</b><span>${l.t}</span>${done[n]?'✓ শেষ':'›'}</button>`).join('')+SOON.map((t,n)=>`<button disabled><b>${n+4}</b><span>${t}</span><small>শীঘ্রই</small></button>`).join('')+'</div>'},
+lesson(){const l=L[ln],w=W[ln];let h=`<h2>Lesson ${ln+1}: ${l.t}</h2><div class="row" style="justify-content:flex-start">`+Object.entries(parts).map(([k,v])=>`<button data-p="${k}" aria-pressed="${k==part}">${v}</button>`).join('')+'</div><div style="margin-top:14px">';
+if(part=='w'){const [a,r,m]=w[i];h+=`<p class="mute">শব্দ ${i+1} / ${w.length}</p><div class="box"><div class="big ja">${a}</div>${open?`<p class="big ja">${r}</p><p style="text-align:center">${m}</p>`:'<p class="mute" style="text-align:center">অর্থ মনে করার চেষ্টা করুন</p>'}<div class="row"><button id="show">অর্থ দেখুন</button><button data-say="${r}">শুনুন</button></div></div><div class="row"><button id="prev">আগেরটা</button><button id="next">পরেরটা</button></div>`}
+if(part=='g')h+=l.g.map(g=>`<div class="box"><h2 class="ja" style="margin:0;color:var(--red)">${g[0]}</h2><p>${g[1]}</p><p class="ja">${g[2]}</p><p class="mute">${g[3]}</p><button data-say="${g[2]}">শুনুন</button></div>`).join('');
+if(part=='k')h+=`<div class="grid">${rows(l.k).map(k=>tile(k[0],k[1]+'<br>'+k[2],k[1])).join('')}</div>`;
+if(part=='c')h+='<p class="mute">লাইনে চাপ দিয়ে শুনুন, তারপর নিজে বলুন।</p>'+l.c.map((c,n)=>`<button class="line" data-say="${c[0]}"><span class="ja">${n%2?'B':'A'}: ${c[0]}</span><small>${c[1]}</small></button>`).join('');
+if(part=='l'||part=='q'){if(t.n>=t.list.length){h+=`<div class="box"><p class="big">${t.score} / ${t.list.length}</p><p style="text-align:center">${t.score>=8?'দারুণ! Lesson শেষ হিসেবে ধরা হলো।':'আরেকবার পড়ে আবার চেষ্টা করুন।'}</p><div class="row"><button id="redo">আবার দিন</button></div></div>`}else{const x=t.list[t.n];h+=`<p class="mute">প্রশ্ন ${t.n+1} / ${t.list.length}, সঠিক ${t.score}</p><div class="box">${part=='l'?`<div class="row"><button data-say="${x.say}">▶ শুনুন</button></div><p class="mute" style="text-align:center">শুনে অর্থ বেছে নিন</p>`:`<div class="big ja">${x.ask}</div>`}<div class="opts">${x.o.map((o,n)=>`<button data-a="${n}">${o}</button>`).join('')}</div></div><div class="row"><button id="nq" hidden>পরের প্রশ্ন</button></div>`}}
+main.innerHTML=h+'</div>'},
+quiz(){const a=V[Math.random()*V.length|0];const o=[a];while(o.length<4){const x=V[Math.random()*V.length|0];if(!o.includes(x))o.push(x)}o.sort(()=>Math.random()-.5);q={a,o,done:false};
+main.innerHTML=`<h2>স্কোর ${score} / ${total} <span class="mute">সর্বোচ্চ সঠিক: ${best}</span></h2><div class="box"><div class="big ja">${a[0]}</div><div class="opts">${o.map((x,n)=>`<button data-o="${n}">${x[2]}</button>`).join('')}</div></div><div class="row"><button id="again">পরের প্রশ্ন</button></div>`}
+};
+function cur(){const h=location.hash.slice(1);return Object.hasOwn(tabs,h)?h:/^lesson-[123]$/.test(h)?'lesson':'home'}
+function render(){const c=cur();if(c=='lesson'){const n=+location.hash.slice(-1)-1;if(n!=ln){ln=n;part='w';i=0;open=false}}$('nav').innerHTML=Object.entries(tabs).map(([k,v])=>`<button data-t="${k}" aria-pressed="${k==c||(c=='lesson'&&k=='home')}">${v}</button>`).join('');views[c]()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.t){location.hash=d.t}else if(d.l){ln=+d.l;part='w';i=0;open=false;location.hash='lesson-'+(ln+1)}else if(d.p){part=d.p;i=0;open=false;if(part=='l'||part=='q')start();render()}
+else if(b.id=='redo'){start();render()}else if(b.id=='nq'){t.n++;t.done=false;render()}
+else if(d.a&&!t.done){t.done=true;const x=t.list[t.n],ok=+d.a==x.right;if(ok)t.score++;else b.className='no';main.querySelector(`[data-a="${x.right}"]`).className='ok';$('nq').hidden=false;
+if(part=='q'&&t.n==t.list.length-1&&t.score>=8){done[ln]=1;try{localStorage.setItem('done',JSON.stringify(done))}catch(e){}}}else if(d.say){say(d.say)}else if(d.s){script=d.s=='H'?H:K;render()}
+else if(b.id=='show'){open=true;render()}else if(b.id=='next'||b.id=='prev'){i=(i+(b.id=='next'?1:W[ln].length-1))%W[ln].length;open=false;render()}
+else if(b.id=='again'){render()}
+else if(d.o&&!q.done){q.done=true;total++;const right=q.o[d.o]==q.a;if(right){score++;if(score>best){best=score;try{localStorage.setItem('best',best)}catch(e){}}}
+document.querySelectorAll('[data-o]').forEach(x=>{if(q.o[x.dataset.o]==q.a)x.className='ok'});if(!right)b.className='no';
+main.querySelector('h2').firstChild.textContent=`স্কোর ${score} / ${total} `;say(q.a[1])}});
+addEventListener('hashchange',render);render();
+</script>
