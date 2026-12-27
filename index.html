@@ -7,6 +7,7 @@
 .c0{--t:#4a6cd4}.c1{--t:#2f9e5b}.c2{--t:#d4a52c}.c3{--t:#c4161c}.c4{--t:#8a5cd0}.c5{--t:#2a8a9e}.tiles button{background:color-mix(in srgb,var(--t) 14%,var(--card))}progress{width:100%;accent-color:var(--leaf)}
 .c6{--t:#c2557a}.c7{--t:#b56a2c}.c8{--t:#5b7a2e}.c9{--t:#5566aa}summary{cursor:pointer;font-weight:600}
 .brand{flex-wrap:wrap;background:#1c2759;border-radius:16px;padding:16px;border:0}.brand h1,.brand h1 span{color:#fff}.brand p{color:#ecd596}.brand .wel{flex-basis:100%;border-top:1px solid #d4a52c;padding-top:10px}.brand .wel p{color:#fff}.brand .wel b{font-size:1.15rem}
+#note{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));margin:0;padding:12px;border-radius:10px;background:var(--fg);color:var(--bg);z-index:20}#vtest{width:100%;margin-top:12px}
 </style>
 <link rel="apple-touch-icon" href="IMG_4319.png">
 <meta name="apple-mobile-web-app-title" content="TSUBAKI N5">
@@ -45,7 +46,17 @@ button[aria-pressed=true]{background:var(--leaf);color:var(--bg);border-color:va
 </div>
 <script>
 const $=id=>document.getElementById(id);
-function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+let U,tm;
+function note(m){let n=document.getElementById('note');if(!n){n=document.createElement('p');n.id='note';n.setAttribute('role','status');document.body.appendChild(n)}n.textContent=m;n.hidden=false;clearTimeout(n.t);n.t=setTimeout(()=>n.hidden=true,9000)}
+function say(t,test){const S=window.speechSynthesis;if(!S||!window.SpeechSynthesisUtterance){note('এই browser-এ voice চলে না। Safari বা Chrome-এ খুলুন।');return}
+try{const all=S.getVoices(),v=all.find(x=>/^ja/i.test(x.lang));U=new SpeechSynthesisUtterance(t);U.lang='ja-JP';U.rate=.85;if(v)U.voice=v;
+const info=` (মোট voice: ${all.length}, জাপানি: ${v?v.name:'পাওয়া যায়নি'})`;clearTimeout(tm);
+U.onstart=()=>{clearTimeout(tm);if(test)note('শব্দ চালু হয়েছে। শুনতে না পেলে Silent mode আর volume দেখুন।'+info)};
+U.onerror=e=>{if(e.error!='interrupted'&&e.error!='canceled'){clearTimeout(tm);note('Voice error: '+e.error+info)}};
+tm=setTimeout(()=>note('শব্দ শুরু হয়নি।'+info),2500);
+if(S.speaking||S.pending)S.cancel();S.resume();S.speak(U)}catch(e){note('Voice error: '+e.message)}}
+try{speechSynthesis.getVoices()}catch(e){}
+document.addEventListener('click',e=>{if(e.target.closest('#vtest'))say('こんにちは',true)});
 const R="a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya - yu - yo ra ri ru re ro wa - - - wo n".split(' ');
 const H="あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもや-ゆ-よらりるれろわ---をん";
 const K="アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤ-ユ-ヨラリルレロワ---ヲン";
@@ -128,7 +139,7 @@ const READ=[
 ["わたしの町は静かです。大きいスーパーはありません。でも、とてもいい町です。","শহরটা কেমন?",["জমজমাট","শান্ত","খুব বড়"],1,"আমার শহর শান্ত। বড় সুপারমার্কেট নেই। তবে খুব ভালো শহর।"]];
 const views={
 kana(){main.innerHTML=`<div class="row"><button data-s="H" aria-pressed="${script==H}">হিরাগানা</button><button data-s="K" aria-pressed="${script==K}">কাতাকানা</button></div><h2>৪৬টি মূল অক্ষর</h2><div class="grid">${[...script].map((c,n)=>c=='-'?'<span></span>':tile(c,R[n])).join('')}</div>`},
-home(){const c=L.filter((l,n)=>done[n]).length;main.innerHTML='<div class="tiles">'+[['lessons','📖','Lessons','২৫টি অধ্যায়'],['kana','🔤','Kana','হিরাগানা ও কাতাকানা'],['kanji','🈶','Kanji','N5 Kanji'],['vocab','📚','Vocabulary','শব্দ শেখা'],['grammar','📝','Grammar','বাংলায় ব্যাখ্যা'],['listen','🎧','Listening','শোনার অনুশীলন'],['talk','🎤','Speaking','কথা বলার অনুশীলন'],['reading','✍️','Reading','পড়ার অনুশীলন'],['mock','📋','Mock Test','পরীক্ষার প্রস্তুতি'],['progress','📊','My Progress',c+' / ২৫ lesson শেষ']].map((x,n)=>`<button class="c${n}" data-t="${x[0]}"><i>${x[1]}</i><b>${x[2]}</b><small>${x[3]}</small></button>`).join('')+'</div>'},
+home(){const c=L.filter((l,n)=>done[n]).length;main.innerHTML='<div class="tiles">'+[['lessons','📖','Lessons','২৫টি অধ্যায়'],['kana','🔤','Kana','হিরাগানা ও কাতাকানা'],['kanji','🈶','Kanji','N5 Kanji'],['vocab','📚','Vocabulary','শব্দ শেখা'],['grammar','📝','Grammar','বাংলায় ব্যাখ্যা'],['listen','🎧','Listening','শোনার অনুশীলন'],['talk','🎤','Speaking','কথা বলার অনুশীলন'],['reading','✍️','Reading','পড়ার অনুশীলন'],['mock','📋','Mock Test','পরীক্ষার প্রস্তুতি'],['progress','📊','My Progress',c+' / ২৫ lesson শেষ']].map((x,n)=>`<button class="c${n}" data-t="${x[0]}"><i>${x[1]}</i><b>${x[2]}</b><small>${x[3]}</small></button>`).join('')+'</div><button id="vtest">🔊 শব্দ পরীক্ষা</button>'},
 vocab(){main.innerHTML='<h2>শব্দ শেখা</h2><p class="mute">শব্দে চাপ দিলে উচ্চারণ শোনা যাবে।</p><button data-t="quiz">সব শব্দের কুইজ দিন</button>'+L.map((l,n)=>`<h2>Lesson ${n+1}: ${l.t}</h2>`+W[n].map(w=>`<button class="line" data-say="${w[1]}"><span class="ja">${w[0]}</span>　${bn(w[1])}<small><span class="ja">${w[1]}</span> · ${w[2]}</small></button>`).join('')).join('')},
 listen(){ex('l')},
 mock(){ex('m')},
