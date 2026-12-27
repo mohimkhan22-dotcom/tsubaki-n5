@@ -2,16 +2,18 @@
 <html lang="bn">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>body{margin:0}*{box-sizing:border-box}[hidden]{display:none!important}</style>
+<style>body{margin:0}*{box-sizing:border-box}[hidden]{display:none!important}.brand{display:flex;gap:12px;align-items:center;border-bottom:3px solid #d4a52c;padding-bottom:12px;margin-bottom:10px}.brand img{border-radius:50%;flex:none}.brand div{min-width:0}.brand h1{font:700 1.5rem/1.2 Georgia,serif}.brand p{font-size:.85rem;line-height:1.4}
+</style>
 <title>TSUBAKI জাপানি পাঠশালা</title>
+
 <meta name="claude:search" content="বাংলায় JLPT N5 জাপানি শেখার ছোট সাইট। কানা, শব্দ, ব্যাকরণ, কানজি ও কুইজ অনুশীলন করা যায়। A Japanese learning app for Bengali speakers.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
 <style>
 /* layout: header, wrapping tab bar, one panel at a time */
-:root{--bg:#f6f8f6;--card:#fff;--fg:#14251d;--mute:#5b6b63;--line:#d5ded8;--leaf:#1f5c43;--red:#c22f4e;--ok:#d8f0e0;--no:#f9dde2}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1814;--card:#17241e;--fg:#e8f0eb;--mute:#9db0a6;--line:#2b3d34;--leaf:#7fc7a4;--red:#f07a91;--ok:#1d4a31;--no:#55242f;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1814;--card:#17241e;--fg:#e8f0eb;--mute:#9db0a6;--line:#2b3d34;--leaf:#7fc7a4;--red:#f07a91;--ok:#1d4a31;--no:#55242f;color-scheme:dark}
+:root{--bg:#faf8f3;--card:#fff;--fg:#14251d;--mute:#5b6b63;--line:#e3dccb;--leaf:#17285c;--red:#c4161c;--ok:#d8f0e0;--no:#f9dde2}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1128;--card:#151c3b;--fg:#eef0f8;--mute:#a7aec9;--line:#2b355f;--leaf:#e8c15a;--red:#ff7b7b;--ok:#1d4a31;--no:#55242f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1128;--card:#151c3b;--fg:#eef0f8;--mute:#a7aec9;--line:#2b355f;--leaf:#e8c15a;--red:#ff7b7b;--ok:#1d4a31;--no:#55242f;color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font:16px/1.6 'Hind Siliguri',sans-serif}
 .wrap{max-width:720px;margin:auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1{margin:0;color:var(--leaf);font-size:1.7rem}h1 span{color:var(--red)}h2{font-size:1.15rem;margin:20px 0 10px}
@@ -30,7 +32,7 @@ button[aria-pressed=true]{background:var(--leaf);color:var(--bg);border-color:va
 .path span{flex:1;min-width:0}.line{display:block;width:100%;text-align:left;margin-bottom:6px}.line small{display:block;color:var(--mute)}
 </style>
 <div class="wrap">
-<h1><span>椿</span> TSUBAKI জাপানি পাঠশালা</h1>
+<header class="brand"><img src="logo.png" onerror="this.hidden=true" alt="TSUBAKI EDUCATION লোগো" width="72" height="72"><div><h1>TSUBAKI <span>EDUCATION</span></h1><p><i>Learn Japanese, Build Your Future in Japan</i></p></div></header>
 <p class="mute">বাংলায় JLPT N5 অনুশীলন। যেকোনো অক্ষর বা বাক্যে চাপ দিলে উচ্চারণ শোনা যাবে (ফোনে জাপানি voice থাকলে)।</p>
 <nav id="nav"></nav>
 <main id="main"></main>
