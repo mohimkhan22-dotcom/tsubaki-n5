@@ -5,6 +5,8 @@
 <style>body{margin:0}*{box-sizing:border-box}[hidden]{display:none!important}.brand{display:flex;gap:12px;align-items:center;border-bottom:3px solid #d4a52c;padding-bottom:12px;margin-bottom:10px}.brand img{border-radius:50%;flex:none}.brand div{min-width:0}.brand h1{font:700 1.5rem/1.2 Georgia,serif}.brand p{font-size:.85rem;line-height:1.4}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.tiles button{text-align:left;padding:16px;border-radius:16px;display:grid;gap:4px;border:0}.tiles i{font-style:normal;font-size:1.7rem}.tiles b{font-size:1.1rem}.tiles small{color:var(--mute)}
 .c0{--t:#4a6cd4}.c1{--t:#2f9e5b}.c2{--t:#d4a52c}.c3{--t:#c4161c}.c4{--t:#8a5cd0}.c5{--t:#2a8a9e}.tiles button{background:color-mix(in srgb,var(--t) 14%,var(--card))}progress{width:100%;accent-color:var(--leaf)}
+.c6{--t:#c2557a}.c7{--t:#b56a2c}.c8{--t:#5b7a2e}.c9{--t:#5566aa}summary{cursor:pointer;font-weight:600}
+.brand{flex-wrap:wrap;background:#1c2759;border-radius:16px;padding:16px;border:0}.brand h1,.brand h1 span{color:#fff}.brand p{color:#ecd596}.brand .wel{flex-basis:100%;border-top:1px solid #d4a52c;padding-top:10px}.brand .wel p{color:#fff}.brand .wel b{font-size:1.15rem}
 </style>
 <link rel="apple-touch-icon" href="IMG_4319.png">
 <meta name="apple-mobile-web-app-title" content="TSUBAKI N5">
@@ -36,7 +38,7 @@ button[aria-pressed=true]{background:var(--leaf);color:var(--bg);border-color:va
 .path span{flex:1;min-width:0}.line{display:block;width:100%;text-align:left;margin-bottom:6px}.line small{display:block;color:var(--mute)}
 </style>
 <div class="wrap">
-<header class="brand"><img src="IMG_4319.png" onerror="this.hidden=true" alt="TSUBAKI EDUCATION লোগো" width="72" height="72"><div><h1>TSUBAKI <span>EDUCATION</span></h1><p><i>Learn Japanese, Build Your Future in Japan</i></p></div></header>
+<header class="brand"><img src="IMG_4319.png" onerror="this.hidden=true" alt="TSUBAKI EDUCATION লোগো" width="72" height="72"><div><h1>TSUBAKI <span>EDUCATION</span></h1><p><i>Learn Japanese, Build Your Future in Japan</i></p></div><div class="wel"><p><b>Welcome to Japanese Learning</b></p><p>Start learning Japanese from N5.</p></div></header>
 <p class="mute">বাংলায় JLPT N5 অনুশীলন। যেকোনো অক্ষর বা বাক্যে চাপ দিলে উচ্চারণ শোনা যাবে (ফোনে জাপানি voice থাকলে)।</p>
 <nav id="nav"></nav>
 <main id="main"></main>
@@ -107,7 +109,7 @@ else{o+=c=='～'?'~':c=='？'?'?':c;v=''}}
 return o}
 const TALK=[["お名前は何ですか。","ওনামাএ ওয়া নান দেসু কা","আপনার নাম কী?","リナと申します。","রিনা তো মোশিমাসু","আমার নাম রিনা।"],["お国はどちらですか。","ওকুনি ওয়া দোচিরা দেসু কা","আপনার দেশ কোথায়?","バングラデシュです。","বাংগুরাদেশু দেসু","বাংলাদেশ।"],["おいくつですか。","ওইকুৎসু দেসু কা","আপনার বয়স কত?","二十三歳です。","নিজূসানসাই দেসু","তেইশ বছর।"],["どうして日本へ行きたいですか。","দোওশিতে নিহোন এ ইকিতাই দেসু কা","কেন জাপানে যেতে চান?","日本の技術を勉強したいです。","নিহোন নো গিজুৎসু ও বেনকিও শিতাই দেসু","জাপানের প্রযুক্তি শিখতে চাই।"],["体は丈夫ですか。","কারাদা ওয়া জোওবু দেসু কা","আপনার স্বাস্থ্য কি ভালো?","はい、丈夫です。","হাই, জোওবু দেসু","হ্যাঁ, ভালো।"],["何か質問はありますか。","নানি কা শিৎসুমোন ওয়া আরিমাসু কা","কোনো প্রশ্ন আছে?","仕事の時間を教えてください。","শিগোতো নো জিকান ও ওশিএতে কুদাসাই","কাজের সময়টা বলবেন।"]];
 const WORK=rows("現場|げんば|কাজের site;安全|あんぜん|নিরাপত্তা;危ない|あぶない|বিপজ্জনক;注意|ちゅうい|সাবধান;ヘルメット|ヘルメット|হেলমেট;安全帯|あんぜんたい|safety belt;足場|あしば|মাচা (scaffolding);道具|どうぐ|যন্ত্রপাতি;材料|ざいりょう|কাঁচামাল;掃除|そうじ|পরিষ্কার করা;休憩|きゅうけい|বিরতি;残業|ざんぎょう|ওভারটাইম;おはようございます|おはようございます|সুপ্রভাত;お疲れ様です|おつかれさまです|কাজের শেষে বা দেখা হলে সৌজন্য;わかりました|わかりました|বুঝেছি;もう一度お願いします|もういちどおねがいします|আরেকবার বলবেন");
-const tabs={home:"হোম",lessons:"লেসন",vocab:"শব্দ",listen:"শোনা",mock:"পরীক্ষা",progress:"অগ্রগতি",kana:"কানা",talk:"কথা ও কাজ",join:"ভর্তি",quiz:"সব শব্দের কুইজ"};
+const tabs={home:"হোম",lessons:"লেসন",vocab:"শব্দ",listen:"শোনা",mock:"পরীক্ষা",progress:"অগ্রগতি",grammar:"ব্যাকরণ",kanji:"কানজি",reading:"পড়া",kana:"কানা",talk:"কথা ও কাজ",join:"ভর্তি",quiz:"সব শব্দের কুইজ"};
 let script=H,i=0,open=false,q,score=0,total=0,best=0;
 try{best=+localStorage.getItem('best')||0}catch(e){}
 const main=$('main');
@@ -117,13 +119,23 @@ const mix=a=>{a=[...a];for(let n=a.length-1;n>0;n--){const j=Math.random()*(n+1)
 function start(){const pool=part=='l'?L[ln].c.map(c=>[c[0],c[1]]).concat(L[ln].g.map(g=>[g[2],g[3]])):W[ln].map(w=>[w[0],w[2]]);
 t={n:0,score:0,done:false,list:mix(pool).slice(0,part=='l'?5:10).map(p=>{const o=mix([p[1],...mix(pool.filter(x=>x[1]!=p[1]).map(x=>x[1])).slice(0,3)]);return{say:p[0],ask:p[0],o,right:o.indexOf(p[1])}})}}
 const tile=(c,s,t)=>`<button data-say="${t||c}"><b class="ja">${c}</b><small>${s}</small></button>`;
+const READ=[
+["わたしはリナです。バングラデシュ人です。大学の学生です。","রিনা কী করেন?",["বিশ্ববিদ্যালয়ে পড়েন","ব্যাংকে কাজ করেন","ডাক্তার"],0,"আমি রিনা। আমি বাংলাদেশি। আমি বিশ্ববিদ্যালয়ের ছাত্রী।"],
+["これはわたしのかばんです。日本のかばんです。五千円でした。","ব্যাগটার দাম কত ছিল?",["৫০০ ইয়েন","৫০০০ ইয়েন","৫০,০০০ ইয়েন"],1,"এটা আমার ব্যাগ। জাপানি ব্যাগ। দাম ছিল পাঁচ হাজার ইয়েন।"],
+["毎朝六時に起きます。九時から五時まで働きます。日曜日は休みます。","কবে কাজ বন্ধ থাকে?",["সোমবার","শনিবার","রবিবার"],2,"প্রতিদিন সকাল ছয়টায় উঠি। নয়টা থেকে পাঁচটা পর্যন্ত কাজ করি। রবিবার ছুটি।"],
+["先週、友達と電車で東京へ行きました。公園で写真を撮りました。","কিসে করে টোকিও গিয়েছিল?",["ট্রেনে","বাসে","উড়োজাহাজে"],0,"গত সপ্তাহে বন্ধুর সাথে ট্রেনে টোকিও গিয়েছিলাম। পার্কে ছবি তুলেছি।"],
+["誕生日に母に時計をもらいました。新しくて、きれいな時計です。","ঘড়িটা কে দিয়েছেন?",["বাবা","মা","বন্ধু"],1,"জন্মদিনে মায়ের কাছ থেকে ঘড়ি পেয়েছি। নতুন আর সুন্দর ঘড়ি।"],
+["わたしの町は静かです。大きいスーパーはありません。でも、とてもいい町です。","শহরটা কেমন?",["জমজমাট","শান্ত","খুব বড়"],1,"আমার শহর শান্ত। বড় সুপারমার্কেট নেই। তবে খুব ভালো শহর।"]];
 const views={
 kana(){main.innerHTML=`<div class="row"><button data-s="H" aria-pressed="${script==H}">হিরাগানা</button><button data-s="K" aria-pressed="${script==K}">কাতাকানা</button></div><h2>৪৬টি মূল অক্ষর</h2><div class="grid">${[...script].map((c,n)=>c=='-'?'<span></span>':tile(c,R[n])).join('')}</div>`},
-home(){const c=L.filter((l,n)=>done[n]).length;main.innerHTML='<div class="tiles">'+[['lessons','📖','Lessons','২৫টি Lesson'],['vocab','🔤','Vocabulary','শব্দ শেখা'],['listen','🎧','Listening','শুনে অনুশীলন'],['mock','📝','Mock Test','পরীক্ষা'],['talk','🎤','Speaking','কথা বলার অনুশীলন'],['progress','📊','My Progress',c+' / ২৫ lesson শেষ']].map((x,n)=>`<button class="c${n}" data-t="${x[0]}"><i>${x[1]}</i><b>${x[2]}</b><small>${x[3]}</small></button>`).join('')+'</div>'},
+home(){const c=L.filter((l,n)=>done[n]).length;main.innerHTML='<div class="tiles">'+[['lessons','📖','Lessons','২৫টি অধ্যায়'],['kana','🔤','Kana','হিরাগানা ও কাতাকানা'],['kanji','🈶','Kanji','N5 Kanji'],['vocab','📚','Vocabulary','শব্দ শেখা'],['grammar','📝','Grammar','বাংলায় ব্যাখ্যা'],['listen','🎧','Listening','শোনার অনুশীলন'],['talk','🎤','Speaking','কথা বলার অনুশীলন'],['reading','✍️','Reading','পড়ার অনুশীলন'],['mock','📋','Mock Test','পরীক্ষার প্রস্তুতি'],['progress','📊','My Progress',c+' / ২৫ lesson শেষ']].map((x,n)=>`<button class="c${n}" data-t="${x[0]}"><i>${x[1]}</i><b>${x[2]}</b><small>${x[3]}</small></button>`).join('')+'</div>'},
 vocab(){main.innerHTML='<h2>শব্দ শেখা</h2><p class="mute">শব্দে চাপ দিলে উচ্চারণ শোনা যাবে।</p><button data-t="quiz">সব শব্দের কুইজ দিন</button>'+L.map((l,n)=>`<h2>Lesson ${n+1}: ${l.t}</h2>`+W[n].map(w=>`<button class="line" data-say="${w[1]}"><span class="ja">${w[0]}</span>　${bn(w[1])}<small><span class="ja">${w[1]}</span> · ${w[2]}</small></button>`).join('')).join('')},
 listen(){ex('l')},
 mock(){ex('m')},
 progress(){const c=L.filter((l,n)=>done[n]).length;let m=0;try{m=+localStorage.getItem('mock')||0}catch(e){}main.innerHTML=`<h2>নিজের অগ্রগতি</h2><div class="box"><p>Lesson শেষ: <b>${c}</b> / ২৫</p><progress max="25" value="${c}"></progress></div><div class="box"><p>Mock Test-এর সেরা ফল: <b>${m}</b> / ২০</p><progress max="20" value="${m}"></progress></div><p class="mute">এই হিসাব শুধু আপনার এই ফোন বা browser-এ থাকে।</p>`},
+grammar(){main.innerHTML='<h2>ব্যাকরণ</h2><p class="mute">lesson-এ চাপ দিয়ে খুলুন।</p>'+L.map((l,n)=>`<details class="box"><summary>Lesson ${n+1}: ${l.t}</summary>`+l.g.map(g=>`<h2 class="ja" style="color:var(--red)">${g[0]}</h2><p>${g[1]}</p><button class="line" data-say="${g[2]}"><span class="ja">${g[2]}</span><small>${g[3]}</small></button>`).join('')+'</details>').join('')},
+kanji(){const seen=new Map();L.forEach(l=>rows(l.k).forEach(k=>seen.has(k[0])||seen.set(k[0],k)));main.innerHTML=`<h2>N5 Kanji (${seen.size}টি)</h2><p class="mute">Lesson ১-৮-এর কানজি। চাপ দিলে উচ্চারণ শোনা যাবে।</p><div class="grid">`+[...seen.values()].map(k=>tile(k[0],k[1]+'<br>'+k[2],k[1])).join('')+'</div>'},
+reading(){main.innerHTML='<h2>পড়ার অনুশীলন</h2><p class="mute">পড়ে প্রশ্নের উত্তর দিন।</p>'+READ.map((r,n)=>`<div class="box"><p class="ja">${r[0]}</p><p><b>${r[1]}</b></p><div class="opts">${r[2].map((o,m)=>`<button data-rd="${n}" data-m="${m}">${o}</button>`).join('')}</div><p class="mute" hidden>অনুবাদ: ${r[4]}</p></div>`).join('')},
 talk(){main.innerHTML='<h2>ইন্টারভিউ practice</h2><p class="mute">লাইনে চাপ দিয়ে শুনুন, তারপর নিজের তথ্য দিয়ে বলুন।</p>'+TALK.map(x=>`<div class="box"><button class="line" data-say="${x[0]}"><span class="ja">${x[0]}</span><small>${x[1]}<br>${x[2]}</small></button><button class="line" data-say="${x[3]}"><span class="ja">${x[3]}</span><small>${x[4]}<br>${x[5]}</small></button></div>`).join('')+'<h2>Construction site-এর শব্দ</h2><div class="path">'+WORK.map(w=>`<button class="line" data-say="${w[1]}"><span><span class="ja">${w[0]}</span>　${bn(w[1])}<br><small class="mute">${w[2]}</small></span></button>`).join('')+'</div>'},
 join(){main.innerHTML='<h2>TSUBAKI EDUCATION-এ ভর্তি</h2><div class="box"><p><b>কোর্স:</b> জাপানি ভাষা N5 ও N4</p><p><b>শুরু:</b> January 2027, বাংলাদেশে</p><p><b>Class-এর সময়:</b> শীঘ্রই জানানো হবে</p><p><b>Fee:</b> শীঘ্রই জানানো হবে</p><p><b>যোগাযোগ:</b> যিনি আপনাকে এই link পাঠিয়েছেন, তাকে message দিন।</p></div>'},
 lessons(){const c=L.filter((l,n)=>done[n]).length;main.innerHTML=`<div class="box" style="margin-top:14px"><p>আপনার অগ্রগতি: ২৫টির মধ্যে <b>${c}</b>টি lesson শেষ</p><progress max="25" value="${c}" style="width:100%;accent-color:var(--leaf)"></progress></div>`+'<h2>N5 পথ: ২৫টি lesson</h2><p class="mute">Minna no Nihongo 初級 I-এর grammar ক্রম অনুসারে। উদাহরণ নিজস্ব; এটি বইটির official app নয়।</p><div class="path">'+L.map((l,n)=>`<button data-l="${n}"><b>${n+1}</b><span>${l.t}</span>${done[n]?'✓ শেষ':'›'}</button>`).join('')+SOON.map((t,n)=>`<button disabled><b>${n+L.length+1}</b><span>${t}</span><small>শীঘ্রই</small></button>`).join('')+'</div>'},
@@ -163,5 +175,6 @@ if(d.go){clearInterval(tick);const list=d.go=='l'?qs(sent(),10):mix([...qs(V.map
 else if(d.x&&E&&!E.done){E.done=true;const x=E.list[E.n];if(+d.x==x.right)E.score++;else b.className='no';main.querySelector(`[data-x="${x.right}"]`).className='ok';$('xn').hidden=false}
 else if(b.id=='xn'){E.n++;E.done=false;ex(E.kind)}});
 addEventListener('hashchange',()=>{clearInterval(tick);E=null;scrollTo(0,0)});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-rd]');if(!b)return;const box=b.closest('.box'),r=READ[b.dataset.rd];if(box.dataset.done)return;box.dataset.done=1;if(+b.dataset.m!=r[3])b.className='no';box.querySelector(`[data-m="${r[3]}"]`).className='ok';box.querySelector('[hidden]').hidden=false});
 addEventListener('hashchange',render);render();
 </script>
