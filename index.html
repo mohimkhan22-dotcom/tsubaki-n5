@@ -63,7 +63,20 @@ const SOON="সময় ও ক্রিয়ার ます রূপ;যাও
 const rows=s=>s.split(';').map(x=>x.split('|'));
 const W=L.map(l=>rows(l.w));
 const V=W.flat();
-const tabs={home:"লেসন",kana:"কানা",quiz:"সব শব্দের কুইজ"};
+
+const BK={あ:'আ',い:'ই',う:'উ',え:'এ',お:'ও',か:'কা',き:'কি',く:'কু',け:'কে',こ:'কো',さ:'সা',し:'শি',す:'সু',せ:'সে',そ:'সো',た:'তা',ち:'চি',つ:'ৎসু',て:'তে',と:'তো',な:'না',に:'নি',ぬ:'নু',ね:'নে',の:'নো',は:'হা',ひ:'হি',ふ:'ফু',へ:'হে',ほ:'হো',ま:'মা',み:'মি',む:'মু',め:'মে',も:'মো',や:'ইয়া',ゆ:'ইউ',よ:'ইয়ো',ら:'রা',り:'রি',る:'রু',れ:'রে',ろ:'রো',わ:'ওয়া',を:'ও',ん:'ন',が:'গা',ぎ:'গি',ぐ:'গু',げ:'গে',ご:'গো',ざ:'জা',じ:'জি',ず:'জু',ぜ:'জে',ぞ:'জো',だ:'দা',で:'দে',ど:'দো',ば:'বা',び:'বি',ぶ:'বু',べ:'বে',ぼ:'বো',ぱ:'পা',ぴ:'পি',ぷ:'পু',ぺ:'পে',ぽ:'পো'};
+const YO={き:'ক',し:'শ',ち:'চ',に:'ন',ひ:'হ',み:'ম',り:'র',ぎ:'গ',じ:'জ',び:'ব',ぴ:'প'},YV={ゃ:'া',ゅ:'ু',ょ:'ো'};
+function bn(t){const h=t.replace('まえは','まえわ').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));let o='',v='';
+for(let n=0;n<h.length;n++){const c=h[n],y=h[n+1];
+if(YO[c]&&YV[y]){const p=c=='し'||c=='ち'||c=='じ'?YO[c]:YO[c]+'্য';o+=p+YV[y];v=y=='ゃ'?'a':y=='ゅ'?'u':'o';n++}
+else if(c=='ー'||(c=='う'&&(v=='o'||v=='u'))||(c=='い'&&v=='e')){if(c=='い')o+='ই'}
+else if(c=='っ'){const x=BK[h[n+1]];if(x)o+=x[0]+'্'}
+else if(BK[c]){o+=BK[c];const k=BK[c];v=/[োও]$/.test(k)?'o':/[ুউ]$/.test(k)?'u':/[েএ]$/.test(k)?'e':''}
+else{o+=c=='～'?'~':c=='？'?'?':c;v=''}}
+return o}
+const TALK=[["お名前は何ですか。","ওনামাএ ওয়া নান দেসু কা","আপনার নাম কী?","リナと申します。","রিনা তো মোশিমাসু","আমার নাম রিনা।"],["お国はどちらですか。","ওকুনি ওয়া দোচিরা দেসু কা","আপনার দেশ কোথায়?","バングラデシュです。","বাংগুরাদেশু দেসু","বাংলাদেশ।"],["おいくつですか。","ওইকুৎসু দেসু কা","আপনার বয়স কত?","二十三歳です。","নিজূসানসাই দেসু","তেইশ বছর।"],["どうして日本へ行きたいですか。","দোওশিতে নিহোন এ ইকিতাই দেসু কা","কেন জাপানে যেতে চান?","日本の技術を勉強したいです。","নিহোন নো গিজুৎসু ও বেনকিও শিতাই দেসু","জাপানের প্রযুক্তি শিখতে চাই।"],["体は丈夫ですか。","কারাদা ওয়া জোওবু দেসু কা","আপনার স্বাস্থ্য কি ভালো?","はい、丈夫です。","হাই, জোওবু দেসু","হ্যাঁ, ভালো।"],["何か質問はありますか。","নানি কা শিৎসুমোন ওয়া আরিমাসু কা","কোনো প্রশ্ন আছে?","仕事の時間を教えてください。","শিগোতো নো জিকান ও ওশিএতে কুদাসাই","কাজের সময়টা বলবেন।"]];
+const WORK=rows("現場|げんば|কাজের site;安全|あんぜん|নিরাপত্তা;危ない|あぶない|বিপজ্জনক;注意|ちゅうい|সাবধান;ヘルメット|ヘルメット|হেলমেট;安全帯|あんぜんたい|safety belt;足場|あしば|মাচা (scaffolding);道具|どうぐ|যন্ত্রপাতি;材料|ざいりょう|কাঁচামাল;掃除|そうじ|পরিষ্কার করা;休憩|きゅうけい|বিরতি;残業|ざんぎょう|ওভারটাইম;おはようございます|おはようございます|সুপ্রভাত;お疲れ様です|おつかれさまです|কাজের শেষে বা দেখা হলে সৌজন্য;わかりました|わかりました|বুঝেছি;もう一度お願いします|もういちどおねがいします|আরেকবার বলবেন");
+const tabs={home:"লেসন",kana:"কানা",talk:"কথা ও কাজ",join:"ভর্তি",quiz:"সব শব্দের কুইজ"};
 let script=H,i=0,open=false,q,score=0,total=0,best=0;
 try{best=+localStorage.getItem('best')||0}catch(e){}
 const main=$('main');
@@ -75,9 +88,11 @@ t={n:0,score:0,done:false,list:mix(pool).slice(0,part=='l'?5:10).map(p=>{const o
 const tile=(c,s,t)=>`<button data-say="${t||c}"><b class="ja">${c}</b><small>${s}</small></button>`;
 const views={
 kana(){main.innerHTML=`<div class="row"><button data-s="H" aria-pressed="${script==H}">হিরাগানা</button><button data-s="K" aria-pressed="${script==K}">কাতাকানা</button></div><h2>৪৬টি মূল অক্ষর</h2><div class="grid">${[...script].map((c,n)=>c=='-'?'<span></span>':tile(c,R[n])).join('')}</div>`},
-home(){main.innerHTML='<h2>N5 পথ: ২৫টি lesson</h2><p class="mute">Minna no Nihongo 初級 I-এর grammar ক্রম অনুসারে। উদাহরণ নিজস্ব; এটি বইটির official app নয়।</p><div class="path">'+L.map((l,n)=>`<button data-l="${n}"><b>${n+1}</b><span>${l.t}</span>${done[n]?'✓ শেষ':'›'}</button>`).join('')+SOON.map((t,n)=>`<button disabled><b>${n+4}</b><span>${t}</span><small>শীঘ্রই</small></button>`).join('')+'</div>'},
+talk(){main.innerHTML='<h2>ইন্টারভিউ practice</h2><p class="mute">লাইনে চাপ দিয়ে শুনুন, তারপর নিজের তথ্য দিয়ে বলুন।</p>'+TALK.map(x=>`<div class="box"><button class="line" data-say="${x[0]}"><span class="ja">${x[0]}</span><small>${x[1]}<br>${x[2]}</small></button><button class="line" data-say="${x[3]}"><span class="ja">${x[3]}</span><small>${x[4]}<br>${x[5]}</small></button></div>`).join('')+'<h2>Construction site-এর শব্দ</h2><div class="path">'+WORK.map(w=>`<button class="line" data-say="${w[1]}"><span><span class="ja">${w[0]}</span>　${bn(w[1])}<br><small class="mute">${w[2]}</small></span></button>`).join('')+'</div>'},
+join(){main.innerHTML='<h2>TSUBAKI EDUCATION-এ ভর্তি</h2><div class="box"><p><b>কোর্স:</b> জাপানি ভাষা N5 ও N4</p><p><b>শুরু:</b> January 2027, বাংলাদেশে</p><p><b>Class-এর সময়:</b> শীঘ্রই জানানো হবে</p><p><b>Fee:</b> শীঘ্রই জানানো হবে</p><p><b>যোগাযোগ:</b> যিনি আপনাকে এই link পাঠিয়েছেন, তাকে message দিন।</p></div>'},
+home(){const c=L.filter((l,n)=>done[n]).length;main.innerHTML=`<div class="box" style="margin-top:14px"><p>আপনার অগ্রগতি: ২৫টির মধ্যে <b>${c}</b>টি lesson শেষ</p><progress max="25" value="${c}" style="width:100%;accent-color:var(--leaf)"></progress></div>`+'<h2>N5 পথ: ২৫টি lesson</h2><p class="mute">Minna no Nihongo 初級 I-এর grammar ক্রম অনুসারে। উদাহরণ নিজস্ব; এটি বইটির official app নয়।</p><div class="path">'+L.map((l,n)=>`<button data-l="${n}"><b>${n+1}</b><span>${l.t}</span>${done[n]?'✓ শেষ':'›'}</button>`).join('')+SOON.map((t,n)=>`<button disabled><b>${n+4}</b><span>${t}</span><small>শীঘ্রই</small></button>`).join('')+'</div>'},
 lesson(){const l=L[ln],w=W[ln];let h=`<h2>Lesson ${ln+1}: ${l.t}</h2><div class="row" style="justify-content:flex-start">`+Object.entries(parts).map(([k,v])=>`<button data-p="${k}" aria-pressed="${k==part}">${v}</button>`).join('')+'</div><div style="margin-top:14px">';
-if(part=='w'){const [a,r,m]=w[i];h+=`<p class="mute">শব্দ ${i+1} / ${w.length}</p><div class="box"><div class="big ja">${a}</div>${open?`<p class="big ja">${r}</p><p style="text-align:center">${m}</p>`:'<p class="mute" style="text-align:center">অর্থ মনে করার চেষ্টা করুন</p>'}<div class="row"><button id="show">অর্থ দেখুন</button><button data-say="${r}">শুনুন</button></div></div><div class="row"><button id="prev">আগেরটা</button><button id="next">পরেরটা</button></div>`}
+if(part=='w'){const [a,r,m]=w[i];h+=`<p class="mute">শব্দ ${i+1} / ${w.length}</p><div class="box"><div class="big ja">${a}</div>${open?`<p class="big ja">${r}</p><p style="text-align:center">উচ্চারণ: <b>${bn(r)}</b></p><p style="text-align:center">${m}</p>`:'<p class="mute" style="text-align:center">অর্থ মনে করার চেষ্টা করুন</p>'}<div class="row"><button id="show">অর্থ দেখুন</button><button data-say="${r}">শুনুন</button></div></div><div class="row"><button id="prev">আগেরটা</button><button id="next">পরেরটা</button></div>`}
 if(part=='g')h+=l.g.map(g=>`<div class="box"><h2 class="ja" style="margin:0;color:var(--red)">${g[0]}</h2><p>${g[1]}</p><p class="ja">${g[2]}</p><p class="mute">${g[3]}</p><button data-say="${g[2]}">শুনুন</button></div>`).join('');
 if(part=='k')h+=`<div class="grid">${rows(l.k).map(k=>tile(k[0],k[1]+'<br>'+k[2],k[1])).join('')}</div>`;
 if(part=='c')h+='<p class="mute">লাইনে চাপ দিয়ে শুনুন, তারপর নিজে বলুন।</p>'+l.c.map((c,n)=>`<button class="line" data-say="${c[0]}"><span class="ja">${n%2?'B':'A'}: ${c[0]}</span><small>${c[1]}</small></button>`).join('');
