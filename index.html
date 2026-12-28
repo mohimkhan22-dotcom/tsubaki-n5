@@ -2,60 +2,78 @@
 <html lang="bn">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>body{margin:0}*{box-sizing:border-box}[hidden]{display:none!important}.brand{display:flex;gap:12px;align-items:center;border-bottom:3px solid #d4a52c;padding-bottom:12px;margin-bottom:10px}.brand img{border-radius:50%;flex:none}.brand div{min-width:0}.brand h1{font:700 1.5rem/1.2 Georgia,serif}.brand p{font-size:.85rem;line-height:1.4}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.tiles button{text-align:left;padding:16px;border-radius:16px;display:grid;gap:4px;border:0}.tiles i{font-style:normal;font-size:1.7rem}.tiles b{font-size:1.1rem}.tiles small{color:var(--mute)}
-.c0{--t:#4a6cd4}.c1{--t:#2f9e5b}.c2{--t:#d4a52c}.c3{--t:#c4161c}.c4{--t:#8a5cd0}.c5{--t:#2a8a9e}.tiles button{background:color-mix(in srgb,var(--t) 14%,var(--card))}progress{width:100%;accent-color:var(--leaf)}
-.c6{--t:#c2557a}.c7{--t:#b56a2c}.c8{--t:#5b7a2e}.c9{--t:#5566aa}.c10{--t:#2f8f7a}summary{cursor:pointer;font-weight:600}
-.brand{flex-wrap:wrap;background:#1c2759;border-radius:16px;padding:16px;border:0}.brand h1,.brand h1 span{color:#fff}.brand p{color:#ecd596}.brand .wel{flex-basis:100%;border-top:1px solid #d4a52c;padding-top:10px}.brand .wel p{color:#fff}.brand .wel b{font-size:1.15rem}
-#note{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));margin:0;padding:12px;border-radius:10px;background:var(--fg);color:var(--bg);z-index:20}#vtest{width:100%;margin-top:12px}
-.c11{--t:#8a6d1f}#pad{display:block;width:min(100%,320px);aspect-ratio:1;margin:8px auto;background:var(--card);border:1px solid var(--line);border-radius:12px;touch-action:none;box-sizing:content-box;height:auto;-webkit-user-select:none;user-select:none}
-.tiles button{border:2px solid var(--t);box-shadow:0 2px 6px rgba(0,0,0,.1)}
-#nav{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:15;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--card);border-top:2px solid #d4a52c;padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));box-shadow:0 -2px 8px rgba(0,0,0,.12)}
-#nav button{display:grid;justify-items:center;padding:6px 2px;line-height:1.3;font-size:.8rem;font-weight:600}#nav button span{font-size:1.3rem}div.wrap{padding-bottom:110px}#note{bottom:calc(90px + env(safe-area-inset-bottom,0px))}html{scroll-padding-bottom:110px}
-</style>
+<style>body{margin:0}</style>
 <link rel="apple-touch-icon" href="IMG_4319.png">
 <meta name="apple-mobile-web-app-title" content="TSUBAKI N5">
 <title>TSUBAKI জাপানি পাঠশালা</title>
 
 <meta name="claude:search" content="বাংলায় JLPT N5 জাপানি শেখার ছোট সাইট। কানা, শব্দ, ব্যাকরণ, কানজি ও কুইজ অনুশীলন করা যায়। A Japanese learning app for Bengali speakers.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Hind+Siliguri:wght@400;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
 <style>
-/* layout: header, wrapping tab bar, one panel at a time */
-:root{--bg:#faf8f3;--card:#fff;--fg:#14251d;--mute:#5b6b63;--line:#e3dccb;--leaf:#17285c;--red:#c4161c;--ok:#d8f0e0;--no:#f9dde2}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1128;--card:#151c3b;--fg:#eef0f8;--mute:#a7aec9;--line:#2b355f;--leaf:#e8c15a;--red:#ff7b7b;--ok:#1d4a31;--no:#55242f;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0c1128;--card:#151c3b;--fg:#eef0f8;--mute:#a7aec9;--line:#2b355f;--leaf:#e8c15a;--red:#ff7b7b;--ok:#1d4a31;--no:#55242f;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font:16px/1.6 'Hind Siliguri',sans-serif}
-.wrap{max-width:720px;margin:auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1{margin:0;color:var(--leaf);font-size:1.7rem}h1 span{color:var(--red)}h2{font-size:1.15rem;margin:20px 0 10px}
-p{margin:4px 0}.mute{color:var(--mute)}.ja{font-family:'Zen Maru Gothic',sans-serif}
-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 14px;cursor:pointer}
-button:focus-visible{outline:2px solid var(--red)}
+:root{--bg:#f7f5f0;--card:#fff;--fg:#15204a;--mute:#5c6382;--line:#e6dfcd;--leaf:#17285c;--red:#c4161c;--gold:#c99a2e;--navy:#13214f;--ok:#d8f0e0;--no:#f9dde2}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0f24;--card:#151d3f;--fg:#eef0f8;--mute:#a9b0cc;--line:#2c3763;--leaf:#e8c15a;--red:#ff7b7b;--ok:#1d4a31;--no:#55242f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0f24;--card:#151d3f;--fg:#eef0f8;--mute:#a9b0cc;--line:#2c3763;--leaf:#e8c15a;--red:#ff7b7b;--ok:#1d4a31;--no:#55242f;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-padding-bottom:110px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 'Hind Siliguri',sans-serif;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:auto;padding:0 max(14px,env(safe-area-inset-right,0px)) 110px max(14px,env(safe-area-inset-left,0px))}
+h1{margin:0}h2{font-size:1.15rem;margin:20px 0 10px}p{margin:4px 0}.mute{color:var(--mute)}.ja{font-family:'Zen Maru Gothic',sans-serif}
+button,input{font:inherit;color:var(--fg)}
+button{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 button[aria-pressed=true]{background:var(--leaf);color:var(--bg);border-color:var(--leaf)}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.grid button{padding:8px 0;line-height:1.2}.grid b{display:block;font-size:1.6rem}.grid small{color:var(--mute)}
-.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:10px}
-.big{font-size:2.4rem;text-align:center;margin:8px 0}
+svg.i{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:6px;background:var(--navy);color:#fff;margin:0 calc(-1 * max(14px,env(safe-area-inset-left,0px)));padding:10px 10px 12px;border-bottom:3px solid var(--gold);border-radius:0 0 18px 18px}
+.top>button{background:none;border:0;color:#fff;padding:8px;display:grid;place-items:center}
+.logo{display:grid;justify-items:center;gap:2px;background:none;border:0;color:#fff;padding:0}
+.logo img{width:46px;height:46px;border-radius:50%;background:#fff;border:2px solid var(--gold)}
+.logo b{font:700 1.05rem/1.2 'Playfair Display',Georgia,serif;letter-spacing:.04em}.logo b span{color:#f0cf74}
+.hero{position:relative;overflow:hidden;margin-top:12px;border-radius:18px;border:2px solid var(--gold);background:linear-gradient(160deg,#fffdf7,#fdeeda);color:#13214f;padding:14px;min-height:178px}
+.hero>*{position:relative}.hero h2{margin:0;font:700 1.3rem/1.3 'Playfair Display',Georgia,serif;max-width:64%}.hero h2 span{color:#a87a12;display:block}
+.badge{display:inline-block;margin-top:8px;background:#b8141b;color:#fff;font-weight:700;font-size:.82rem;padding:2px 14px;border-radius:4px 14px 5px 12px}
+.hero ul{list-style:none;margin:8px 0 0;padding:0;font-size:.82rem;font-weight:600;line-height:1.5}.hero li::before{content:"✔";color:#a87a12;margin-right:6px}
+.hero .art{position:absolute;right:0;bottom:0;width:48%;pointer-events:none}
+.hello{margin:10px 2px 0;color:var(--mute);font-size:.9rem}
+.courses{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.courses button{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#fff;border:2px solid var(--gold);border-radius:14px;padding:10px 12px;text-align:left;line-height:1.25;box-shadow:0 4px 10px rgba(19,33,79,.2)}
+.courses .n5{background:linear-gradient(135deg,#d51f26,#9c0f15)}.courses .n4{background:linear-gradient(135deg,#22356f,#0f1a42)}
+.courses b{display:block;font-size:1.02rem}.courses small{display:block;opacity:.85;font-size:.75rem}
+.go{display:grid;gap:2px;width:100%;margin-top:10px;text-align:left;padding:9px 14px;border-radius:14px;background:var(--card);line-height:1.4}.go span{font-size:.85rem;color:var(--mute)}div.go{text-align:center}
+progress{width:100%;height:8px;accent-color:var(--gold)}
+.head{display:flex;align-items:center;gap:8px;margin:18px 0 0;font-size:1.2rem}.head::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}.head svg{color:var(--red)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}
+.tiles button{display:grid;justify-items:center;align-content:start;text-align:center;gap:3px;padding:11px 3px 9px;border-radius:16px;border:1px solid color-mix(in srgb,var(--t) 45%,transparent);background:color-mix(in srgb,var(--t) 12%,var(--card));box-shadow:0 3px 8px rgba(19,33,79,.08);transition:transform .12s}
+.tiles i{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--t);color:#fff}
+.tiles b{font-size:.82rem;line-height:1.2}.tiles small{font-size:.66rem;line-height:1.3;color:var(--mute)}
+.tiles button:active,.go:active,.courses button:active{transform:scale(.96)}
+.c0{--t:#2f62c9}.c1{--t:#c92f4a}.c2{--t:#b4761a}.c3{--t:#23875a}.c4{--t:#7b4fc4}.c5{--t:#16808f}.c6{--t:#d0621f}.c7{--t:#3f55a8}.c8{--t:#b8141b}
+.today{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;margin-top:14px;padding:12px 16px;border-radius:18px;border:2px solid var(--gold);background:linear-gradient(135deg,#1b2c66,#0f1a42);color:#fff}
+.today>*{grid-column:1;position:relative;margin:0}.today small{color:#f0cf74;font-weight:600}.today .ja{font-size:1.7rem;font-weight:700;line-height:1.4}.today p{font-size:.9rem;line-height:1.4}
+.today button{grid-column:2;grid-row:1/span 3;width:48px;height:48px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--gold);border:0;color:#13214f}
+.today::after{content:"✿";position:absolute;right:66px;top:-8px;font-size:3.4rem;color:#f4a6bd;opacity:.35}
+.title{display:flex;align-items:center;gap:8px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.grid button{padding:8px 0;line-height:1.2}.grid b{display:block;font-size:1.6rem}.grid small{color:var(--mute)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px;box-shadow:0 2px 8px rgba(19,33,79,.06)}
+summary{cursor:pointer;font-weight:600}.big{font-size:2.4rem;text-align:center;margin:8px 0}
 .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
 .opts{display:grid;gap:8px}.opts .ok{background:var(--ok)}.opts .no{background:var(--no)}
-.path{display:grid;gap:8px}.path button{display:flex;gap:12px;align-items:center;text-align:left;width:100%}.path b{color:var(--red);min-width:2ch;font-size:1.3rem}.path button:disabled{opacity:.6;cursor:default}
-.path span{flex:1;min-width:0}.line{display:block;width:100%;text-align:left;margin-bottom:6px}.line small{display:block;color:var(--mute)}
-header.brand{position:relative;overflow:hidden;flex-wrap:wrap;background:linear-gradient(150deg,#141d45,#2b3f86);padding:14px}header.brand>img{width:56px;height:56px;position:relative}header.brand>div{position:relative;flex:1}header.brand h1{font-size:1.25rem}header.brand>.wel{flex:none;flex-basis:100%;padding-top:8px}header.brand .wel b{font-size:1.2rem}
-.art{position:absolute;right:0;bottom:0;width:130px;opacity:.55;pointer-events:none}.petal{position:absolute;top:-10px;width:9px;height:7px;background:#f7b6c9;border-radius:80% 0;animation:fall 9s linear infinite;pointer-events:none;opacity:0}@keyframes fall{0%{transform:translate(0,0);opacity:.9}100%{transform:translate(-12px,170px) rotate(320deg);opacity:0}}
-.today{margin-top:14px;text-align:center;padding:12px;border-radius:16px;border:2px solid #d4a52c;background:color-mix(in srgb,#d4a52c 12%,var(--card))}.today .ja{font-size:2rem;font-weight:700}.today p{margin:0 0 8px}
-.go{display:grid;gap:4px;width:100%;margin-top:12px;text-align:left;padding:14px 16px;border-radius:16px;border:0;background:#c4161c;color:#fff}.go b{font-size:1.1rem}.go progress{accent-color:#ffd86b}div.go{text-align:center}
-.tiles i{font-size:2.3rem}.tiles button{transition:transform .12s}.tiles button:active,.go:active{transform:scale(.96)}
-@media(prefers-reduced-motion:reduce){.petal{display:none}.tiles button{transition:none}}
-.wrap>p.mute{display:none}.wrap{padding-top:10px}
-header.brand{padding:10px 12px;margin-bottom:0;gap:10px}header.brand>img{width:48px;height:48px}header.brand h1{font-size:1.15rem}header.brand p{font-size:.75rem}header.brand>.wel{padding-top:6px}header.brand .wel b{font-size:1rem;white-space:pre-line;line-height:1.4}header.brand .wel p:not(:first-child){display:none}.art{width:88px}
-.today{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;text-align:left;margin-top:8px;padding:8px 12px;border-radius:12px}.today small{grid-column:1;line-height:1.3}.today .ja{grid-column:1;font-size:1.3rem;line-height:1.4}.today p{grid-column:1;margin:0;font-size:.9rem;line-height:1.3}.today button{grid-column:2;grid-row:1/span 3}
-.go{margin-top:8px;padding:8px 14px;gap:0;border-radius:12px;line-height:1.4}.go b{font-size:1rem}.go span{font-size:.85rem}.go progress{height:6px}
-.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.tiles button{padding:8px 2px;justify-items:center;text-align:center;align-content:center;gap:2px;min-height:76px;border-radius:12px}.tiles i{font-size:1.6rem;line-height:1.2}.tiles b{font-size:.82rem;line-height:1.25}.tiles small{display:none}#vtest{margin-top:8px}
+.path{display:grid;gap:8px}.path button{display:flex;gap:12px;align-items:center;text-align:left;width:100%}.path b{color:var(--red);min-width:2ch;font-size:1.3rem}.path span{flex:1;min-width:0}.path button:disabled{opacity:.6}
+.line{display:block;width:100%;text-align:left;margin-bottom:6px}.line small{display:block;color:var(--mute)}
+.menu button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-bottom:8px;padding:12px 14px;border-radius:14px}.menu svg{color:var(--red)}.menu span{flex:1;min-width:0;line-height:1.35}.menu small{display:block;color:var(--mute)}
+.find{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--gold);background:var(--card);margin-bottom:10px}
+#pad{display:block;width:min(100%,320px);aspect-ratio:1;margin:8px auto;background:var(--card);border:1px solid var(--line);border-radius:12px;touch-action:none;box-sizing:content-box;height:auto;-webkit-user-select:none;user-select:none}
+#vtest{width:100%;margin-top:4px}
+#note{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));margin:0;padding:12px;border-radius:10px;background:var(--fg);color:var(--bg);z-index:20}
+#nav{position:fixed;left:8px;right:8px;bottom:calc(6px + env(safe-area-inset-bottom,0px));max-width:540px;margin:auto;z-index:15;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--card);border:2px solid var(--gold);border-radius:22px;padding:6px;box-shadow:0 6px 20px rgba(19,33,79,.22)}
+#nav button{display:grid;justify-items:center;gap:1px;padding:5px 0;border:0;background:none;border-radius:15px;font-size:.72rem;font-weight:600;line-height:1.3;color:var(--mute)}
+#nav button[aria-pressed=true]{background:#c4161c;color:#fff}
+@media(max-width:350px){.tiles small{display:none}.hero h2{font-size:1.1rem}}
+@media(prefers-reduced-motion:reduce){.tiles button{transition:none}}
 </style>
+
 <div class="wrap">
-<header class="brand"><img src="IMG_4319.png" onerror="this.hidden=true" alt="TSUBAKI EDUCATION লোগো" width="72" height="72"><div><h1>TSUBAKI <span>EDUCATION</span></h1><p><i>Learn Japanese, Build Your Future in Japan</i></p></div><div class="wel"><p><b id="greet">こんにちは</b></p><p>Start learning Japanese from N5.</p></div><svg class="art" viewBox="0 0 160 120" aria-hidden="true"><path d="M20 118 68 58q8-6 16 0l56 60z" fill="#4b63b5"/><path d="M54 75 68 58q8-6 16 0l14 16-9-3-8 7-8-7-8 6z" fill="#fff"/><path d="M160 8C135 12 118 24 92 22" stroke="#8a5a44" stroke-width="3" fill="none"/><g fill="#f4a6bd"><circle cx="96" cy="22" r="6"/><circle cx="116" cy="17" r="7"/><circle cx="127" cy="28" r="5"/><circle cx="141" cy="12" r="7"/><circle cx="152" cy="22" r="5"/></g><g fill="#fde2a0"><circle cx="96" cy="22" r="2"/><circle cx="116" cy="17" r="2"/><circle cx="141" cy="12" r="2"/></g></svg><i class="petal" style="left:90%;animation-delay:0s"></i><i class="petal" style="left:97%;animation-delay:3s"></i><i class="petal" style="left:95%;animation-delay:6s"></i><i class="petal" style="left:93%;animation-delay:1.5s"></i></header>
-<p class="mute">বাংলায় JLPT N5 অনুশীলন। যেকোনো অক্ষর বা বাক্যে চাপ দিলে উচ্চারণ শোনা যাবে (ফোনে জাপানি voice থাকলে)।</p>
+<header class="top"><button data-t="more" aria-label="Menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button class="logo" data-t="home" aria-label="TSUBAKI EDUCATION, Home"><img src="IMG_4319.png" onerror="this.hidden=true" alt="" width="46" height="46"><b>TSUBAKI <span>EDUCATION</span></b></button><button data-t="search" aria-label="Search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg></button></header>
 <nav id="nav"></nav>
 <main id="main"></main>
 </div>
@@ -96,7 +114,7 @@ else{o+=c=='～'?'~':c=='？'?'?':c;v=''}}
 return o}
 const TALK=[["お名前は何ですか。","ওনামাএ ওয়া নান দেসু কা","আপনার নাম কী?","リナと申します。","রিনা তো মোশিমাসু","আমার নাম রিনা।"],["お国はどちらですか。","ওকুনি ওয়া দোচিরা দেসু কা","আপনার দেশ কোথায়?","バングラデシュです。","বাংগুরাদেশু দেসু","বাংলাদেশ।"],["おいくつですか。","ওইকুৎসু দেসু কা","আপনার বয়স কত?","二十三歳です。","নিজূসানসাই দেসু","তেইশ বছর।"],["どうして日本へ行きたいですか。","দোওশিতে নিহোন এ ইকিতাই দেসু কা","কেন জাপানে যেতে চান?","日本の技術を勉強したいです。","নিহোন নো গিজুৎসু ও বেনকিও শিতাই দেসু","জাপানের প্রযুক্তি শিখতে চাই।"],["体は丈夫ですか。","কারাদা ওয়া জোওবু দেসু কা","আপনার স্বাস্থ্য কি ভালো?","はい、丈夫です。","হাই, জোওবু দেসু","হ্যাঁ, ভালো।"],["何か質問はありますか。","নানি কা শিৎসুমোন ওয়া আরিমাসু কা","কোনো প্রশ্ন আছে?","仕事の時間を教えてください。","শিগোতো নো জিকান ও ওশিএতে কুদাসাই","কাজের সময়টা বলবেন।"]];
 const WORK=rows("現場|げんば|কাজের site;安全|あんぜん|নিরাপত্তা;危ない|あぶない|বিপজ্জনক;注意|ちゅうい|সাবধান;ヘルメット|ヘルメット|হেলমেট;安全帯|あんぜんたい|safety belt;足場|あしば|মাচা (scaffolding);道具|どうぐ|যন্ত্রপাতি;材料|ざいりょう|কাঁচামাল;掃除|そうじ|পরিষ্কার করা;休憩|きゅうけい|বিরতি;残業|ざんぎょう|ওভারটাইম;おはようございます|おはようございます|সুপ্রভাত;お疲れ様です|おつかれさまです|কাজের শেষে বা দেখা হলে সৌজন্য;わかりました|わかりました|বুঝেছি;もう一度お願いします|もういちどおねがいします|আরেকবার বলবেন");
-const tabs={home:"হোম",lessons:"লেসন",vocab:"শব্দ",listen:"শোনা",mock:"পরীক্ষা",progress:"অগ্রগতি",review:"ভুলের খাতা",write:"লেখা",grammar:"ব্যাকরণ",kanji:"কানজি",reading:"পড়া",kana:"কানা",talk:"কথা ও কাজ",join:"ভর্তি",quiz:"সব শব্দের কুইজ"};
+const tabs={home:"হোম",lessons:"লেসন",vocab:"শব্দ",listen:"শোনা",mock:"পরীক্ষা",progress:"অগ্রগতি",review:"ভুলের খাতা",write:"লেখা",grammar:"ব্যাকরণ",kanji:"কানজি",reading:"পড়া",kana:"কানা",talk:"কথা ও কাজ",join:"ভর্তি",practice:"Practice",more:"More",n4:"N4",search:"Search",quiz:"সব শব্দের কুইজ"};
 let script=H,i=0,open=false,q,score=0,total=0,best=0;
 try{best=+localStorage.getItem('best')||0}catch(e){}
 const main=$('main');
@@ -114,12 +132,28 @@ const READ=[
 ["誕生日に母に時計をもらいました。新しくて、きれいな時計です。","ঘড়িটা কে দিয়েছেন?",["বাবা","মা","বন্ধু"],1,"জন্মদিনে মায়ের কাছ থেকে ঘড়ি পেয়েছি। নতুন আর সুন্দর ঘড়ি।"],
 ["わたしの町は静かです。大きいスーパーはありません。でも、とてもいい町です。","শহরটা কেমন?",["জমজমাট","শান্ত","খুব বড়"],1,"আমার শহর শান্ত। বড় সুপারমার্কেট নেই। তবে খুব ভালো শহর।"]];
 let wset='H',wi=0,wguide=true;
-const BAR={home:['🏠','Home'],lessons:['📖','Lessons'],mock:['📋','Test'],join:['🎓','Admission']};
-function homeTop(){const next=L.findIndex((l,n)=>!done[n]),c=L.filter((l,n)=>done[n]).length,now=new Date(),w=V[Math.floor((now.getTime()-now.getTimezoneOffset()*6e4)/864e5)%V.length];
-return `<div class="today"><small>✨ আজকের শব্দ</small><div class="ja">${w[0]}</div><p>${bn(w[1])} · <b>${w[2]}</b></p><button data-say="${w[1]}">🔊 শুনুন</button></div>`+(next<0?'<div class="go done">🎉 সব lesson শেষ!</div>':`<button class="go" data-l="${next}"><b>▶ পড়া চালিয়ে যান</b><span>Lesson ${next+1}: ${L[next].t}</span><progress max="25" value="${c}"></progress></button>`)}
+const IC={"home": "<path d=\"M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6\"/>", "lessons": "<path d=\"M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14\"/>", "kana": "<path d=\"M5 7h9M9 4c0 7-1 12-4 15M7 13c3-3 9-3 9 2s-5 5-7 4M17 6l3 3\"/>", "kanji": "<path d=\"M12 3v3M4 6h16M8 10h8M7 14h10M12 10v11M12 16l-6 5M12 16l6 5\"/>", "vocab": "<path d=\"M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>", "grammar": "<path d=\"M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5\"/>", "listen": "<path d=\"M4 15v-3a8 8 0 0 1 16 0v3M4 15a2 2 0 0 1 4 0v3a2 2 0 0 1-4 0zM16 15a2 2 0 0 1 4 0v3a2 2 0 0 1-4 0z\"/>", "talk": "<path d=\"M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3\"/>", "reading": "<circle cx=\"6.5\" cy=\"14\" r=\"3.5\"/><circle cx=\"17.5\" cy=\"14\" r=\"3.5\"/><path d=\"M10 14q2-2 4 0M3 14l3-8M21 14l-3-8\"/>", "mock": "<path d=\"M8 4H5v17h14V4h-3M9 3h6v4H9zM8.5 14l2.5 2.5 5-5\"/>", "write": "<path d=\"M4 20l1-5L16 4l4 4L9 19zM14 6l4 4\"/>", "review": "<path d=\"M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5\"/>", "progress": "<path d=\"M4 20h16M7 17v-5M12 17V6M17 17v-8\"/>", "practice": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\"/><path d=\"M12 12h.01\"/>", "more": "<path d=\"M5 12h.01M12 12h.01M19 12h.01\" stroke-width=\"3\"/>", "speaker": "<path d=\"M4 9h4l5-4v14l-5-4H4zM17 9q3 3 0 6M19.500 6.500q5 5.500 0 11\"/>", "layers": "<path d=\"m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5\"/>"};
+const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const BAR={home:'Home',lessons:'Lessons',practice:'Practice',mock:'Test',more:'More'};
+const GROUP={lesson:'lessons',n4:'lessons',listen:'practice',talk:'practice',reading:'practice',write:'practice',review:'practice',kana:'more',kanji:'more',vocab:'more',quiz:'more',grammar:'more',progress:'more',search:'more'};
+const doneCount=()=>L.filter((l,n)=>done[n]).length;
+const menu=list=>'<div class="menu">'+list.map(([k,t,d])=>`<button data-t="${k}">${ic(k)}<span><b>${t}</b><small>${d}</small></span>›</button>`).join('')+'</div>';
+function homeTop(){const next=L.findIndex((l,n)=>!done[n]),c=doneCount();
+return `<section class="hero"><svg class="art" viewBox="0 0 160 130" aria-hidden="true"><circle cx="112" cy="50" r="24" fill="#e8555a" opacity=".85"/><path d="M0 130 48 66q9-8 18 0l50 64z" fill="#43579f"/><path d="M37 81 48 66q9-8 18 0l12 15-8-3-7 7-7-6-8 6z" fill="#fff"/><g fill="#b8141b"><path d="M122 62l-20 12h40zM122 80l-25 13h50zM122 100l-29 13h58z"/><path d="M111 74h22v10h-22zM108 93h28v11h-28zM105 113h34v17h-34z"/><path d="M121 46h2v18h-2z"/></g><path d="M160 6C138 10 122 26 92 18" stroke="#7a4b39" stroke-width="3" fill="none"/><g fill="#f4a6bd"><circle cx="95" cy="18" r="6"/><circle cx="113" cy="19" r="7"/><circle cx="126" cy="27" r="5"/><circle cx="137" cy="11" r="8"/><circle cx="151" cy="19" r="6"/><circle cx="24" cy="120" r="5"/></g><g fill="#fbe29b"><circle cx="95" cy="18" r="2"/><circle cx="113" cy="19" r="2"/><circle cx="137" cy="11" r="2"/><circle cx="151" cy="19" r="2"/></g></svg><h2>Learn Japanese,<br>Build Your Future <span>in Japan</span></h2><div class="badge">JLPT N5 &amp; N4</div><ul><li>Lessons</li><li>Practice</li><li>Mock Test</li></ul></section><p class="hello ja" id="greet">${greeting()}</p><div class="courses"><button class="n5" data-t="lessons"><span><b>JLPT N5</b><small>২৫টি lesson</small></span><span>→</span></button><button class="n4" data-t="n4"><span><b>JLPT N4</b><small>শীঘ্রই আসছে</small></span><span>→</span></button></div>`+(next<0?'<div class="go">🎉 সব lesson শেষ!</div>':`<button class="go" data-l="${next}"><b>▶ ${c?'পড়া চালিয়ে যান':'পড়া শুরু করুন'}</b><span>Lesson ${next+1}: ${L[next].t}</span><progress max="25" value="${c}"></progress></button>`)}
+function greeting(){const h=new Date().getHours(),g=h<5||h>=18?['こんばんは','কনবানওয়া']:h<11?['おはようございます','ওহাইয়োগোজাইমাসু']:['こんにちは','কননিচিওয়া'];return g[0]+' · '+g[1]}
+function daily(){const now=new Date(),w=V[Math.floor((now.getTime()-now.getTimezoneOffset()*6e4)/864e5)%V.length];
+return `<div class="today"><small>Daily Japanese Word · きょうのことば</small><div class="ja">${w[0]}</div><p>${bn(w[1])} · <b>${w[2]}</b></p><button data-say="${w[1]}" aria-label="শুনুন">${ic('speaker')}</button></div>`}
+function found(q){q=q.trim().toLowerCase();if(!q)return '<p class="mute">বাংলা অর্থ, জাপানি শব্দ বা lesson-এর বিষয় লিখুন।</p>';const has=a=>a.some(x=>x.toLowerCase().includes(q));
+const ls=L.map((l,n)=>[l,n]).filter(([l])=>has([l.t,...l.g.flat()])),ws=V.filter(w=>has(w)).slice(0,30);
+if(!ls.length&&!ws.length)return '<p class="mute">কিছু পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।</p>';
+return (ls.length?'<h2>Lesson</h2><div class="path">'+ls.map(([l,n])=>`<button data-l="${n}"><b>${n+1}</b><span>${l.t}</span>›</button>`).join('')+'</div>':'')+(ws.length?'<h2>শব্দ</h2>'+ws.map(w=>`<button class="line" data-say="${w[1]}"><span class="ja">${w[0]}</span>　${bn(w[1])}<small>${w[2]}</small></button>`).join(''):'')}
 const views={
 kana(){main.innerHTML=`<div class="row"><button data-s="H" aria-pressed="${script==H}">হিরাগানা</button><button data-s="K" aria-pressed="${script==K}">কাতাকানা</button></div><h2>৪৬টি মূল অক্ষর</h2><div class="grid">${[...script].map((c,n)=>c=='-'?'<span></span>':tile(c,R[n])).join('')}</div>`},
-home(){const c=L.filter((l,n)=>done[n]).length;main.innerHTML=homeTop()+'<div class="tiles">'+[['lessons','📖','Lessons','২৫টি অধ্যায়'],['kana','🔤','Kana','হিরাগানা ও কাতাকানা'],['kanji','🈶','Kanji','N5 Kanji'],['vocab','📚','Vocabulary','শব্দ শেখা'],['grammar','📝','Grammar','বাংলায় ব্যাখ্যা'],['listen','🎧','Listening','শোনার অনুশীলন'],['talk','🎤','Speaking','কথা বলার অনুশীলন'],['reading','✍️','Reading','পড়ার অনুশীলন'],['mock','📋','Mock Test','পরীক্ষার প্রস্তুতি'],['write','🖌️','Writing','লেখার অনুশীলন'],['review','🔁','ভুলের খাতা',miss().length+'টি প্রশ্ন বাকি'],['progress','📊','My Progress',c+' / ২৫ lesson শেষ']].map((x,n)=>`<button class="c${n}" data-t="${x[0]}"><i>${x[1]}</i><b>${x[2]}</b><small>${x[3]}</small></button>`).join('')+'</div><button id="vtest">🔊 শব্দ পরীক্ষা</button>'},
+home(){main.innerHTML=homeTop()+`<h2 class="head">${ic('layers')}Start Learning</h2><div class="tiles">`+[['lessons','Lessons','レッスン'],['kana','Kana','ひらがな・カタカナ'],['kanji','Kanji','漢字'],['vocab','Vocabulary','単語'],['grammar','Grammar','文法'],['listen','Listening','聴解'],['talk','Speaking','会話'],['reading','Reading','読解'],['mock','Mock Test','模擬試験'],['write','Writing','書き方'],['review','ভুলের খাতা',miss().length+'টি বাকি'],['progress','My Progress',doneCount()+' / ২৫']].map((x,n)=>`<button class="c${n%9}" data-t="${x[0]}"><i>${ic(x[0])}</i><b>${x[1]}</b><small class="ja">${x[2]}</small></button>`).join('')+'</div>'+daily()},
+practice(){main.innerHTML='<h2>Practice · れんしゅう</h2>'+menu([['listen','Listening','বাক্য শুনে অর্থ বাছুন'],['talk','Speaking','ইন্টারভিউ ও কাজের জাপানি'],['reading','Reading','পড়ে প্রশ্নের উত্তর দিন'],['write','Writing','আঙুল দিয়ে কানা ও কানজি লিখুন'],['quiz','Word Quiz','সব শব্দ থেকে কুইজ'],['review','ভুলের খাতা',miss().length+'টি প্রশ্ন বাকি']])},
+more(){main.innerHTML='<h2>More</h2>'+menu([['progress','My Progress',doneCount()+' / ২৫ lesson শেষ'],['kana','Kana','হিরাগানা ও কাতাকানা'],['kanji','Kanji','N5 কানজি'],['vocab','Vocabulary','শব্দ শেখা'],['grammar','Grammar','বাংলায় ব্যাখ্যা'],['search','Search','শব্দ ও lesson খুঁজুন']])+'<button id="vtest">🔊 শব্দ পরীক্ষা</button><p class="mute" style="text-align:center;margin-top:12px">সম্পূর্ণ ফ্রি। কোনো account লাগে না।<br>অগ্রগতি শুধু আপনার এই ফোনে থাকে।</p>'},
+n4(){main.innerHTML='<h2>JLPT N4 Course</h2><div class="box"><p><b>N4-এর lesson এখনো তৈরি হয়নি। শীঘ্রই আসছে।</b></p><p class="mute">ততদিন N5-এর ২৫টি lesson শেষ করুন।</p><div class="row"><button data-t="lessons">N5 lesson খুলুন</button></div></div>'},
+search(){main.innerHTML='<h2>Search</h2><input class="find" id="find" type="search" aria-label="খুঁজুন" placeholder="যেমন: পানি, たべる, て রূপ" autocomplete="off"><div id="found">'+found('')+'</div>';$('find').oninput=e=>$('found').innerHTML=found(e.target.value)},
 vocab(){main.innerHTML='<h2>শব্দ শেখা</h2><p class="mute">শব্দে চাপ দিলে উচ্চারণ শোনা যাবে।</p><button data-t="quiz">সব শব্দের কুইজ দিন</button>'+L.map((l,n)=>`<h2>Lesson ${n+1}: ${l.t}</h2>`+W[n].map(w=>`<button class="line" data-say="${w[1]}"><span class="ja">${w[0]}</span>　${bn(w[1])}<small><span class="ja">${w[1]}</span> · ${w[2]}</small></button>`).join('')).join('')},
 listen(){ex('l')},
 mock(){ex(E&&E.kind=='f'?'f':'m')},
@@ -146,7 +180,7 @@ quiz(){const a=V[Math.random()*V.length|0];const o=[a];while(o.length<4){const x
 main.innerHTML=`<h2>স্কোর ${score} / ${total} <span class="mute">সর্বোচ্চ সঠিক: ${best}</span></h2><div class="box"><div class="big ja">${a[0]}</div><div class="opts">${o.map((x,n)=>`<button data-o="${n}">${x[2]}</button>`).join('')}</div></div><div class="row"><button id="again">পরের প্রশ্ন</button></div>`}
 };
 function cur(){const h=location.hash.slice(1);return Object.hasOwn(tabs,h)?h:/^lesson-([1-9]|1[0-9]|2[0-5])$/.test(h)?'lesson':'home'}
-function render(){const c=cur();if(c=='lesson'){const n=+location.hash.slice(8)-1;if(n!=ln){ln=n;part='w';i=0;open=false}}$('nav').innerHTML=Object.entries(tabs).filter(([k])=>["home","lessons","mock","join"].includes(k)).map(([k,v])=>`<button data-t="${k}" aria-pressed="${k==c||(c=='lesson'&&k=='lessons')}"><span>${BAR[k][0]}</span>${BAR[k][1]}</button>`).join('');views[c]()}
+function render(){const c=cur();if(c=='lesson'){const n=+location.hash.slice(8)-1;if(n!=ln){ln=n;part='w';i=0;open=false}}$('nav').innerHTML=Object.entries(BAR).map(([k,v])=>`<button data-t="${k}" aria-pressed="${k==(GROUP[c]||c)}">${ic(k)}${v}</button>`).join('');views[c]()}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 if(d.t){location.hash=d.t}else if(d.l){ln=+d.l;part='w';i=0;open=false;location.hash='lesson-'+(ln+1)}else if(d.p){part=d.p;i=0;open=false;if(part=='l'||part=='q')start();render()}
 else if(b.id=='redo'){start();render()}else if(b.id=='nq'){t.n++;t.done=false;render()}
@@ -195,6 +229,5 @@ c.onpointermove=e=>{if(!on)return;const[a,b]=at(e);x.lineTo(a,b);x.stroke()};
 c.onpointerup=c.onpointercancel=()=>on=false}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 if(b.dataset.w){wset=b.dataset.w;wi=0}else if(b.id=='wprev')wi--;else if(b.id=='wnext')wi++;else if(b.id=='wguide')wguide=!wguide;else if(b.id!='wclear')return;views.write()});
-{const h=new Date().getHours(),g=h<5||h>=18?['こんばんは','কনবানওয়া']:h<11?['おはようございます','ওহাইয়োগোজাইমাসু']:['こんにちは','কননিচিওয়া'],el=document.getElementById('greet');if(el)el.textContent=g[0]+'\n'+g[1]}
 addEventListener('hashchange',render);render();
 </script>
