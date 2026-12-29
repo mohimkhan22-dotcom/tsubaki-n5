@@ -112,6 +112,13 @@ summary{cursor:pointer;font-weight:600}.big{font-size:2.4rem;text-align:center;m
 .sent .ja{font-size:1.25rem}.sent .row{justify-content:flex-start}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px}.cal small{color:var(--mute)}.cal span{padding:4px 0;border-radius:8px}.cal .now{outline:2px solid var(--gold)}.cal .on{background:var(--no)}
 button:disabled{opacity:.6}
+.badges{grid-template-columns:repeat(4,1fr)}
+.rank{display:flex;gap:14px;align-items:center;border:2px solid var(--gold)}.rank .em{font-size:2.8rem;line-height:1}.rank>div{flex:1;min-width:0}.rank small{color:var(--mute)}.rank p{font-size:1.15rem;font-weight:700}
+#card img{display:block;width:100%;max-width:320px;margin:12px auto 4px;border-radius:14px}#card p{text-align:center}
+.burst{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:30}.burst i{position:absolute;top:-40px;font-style:normal;animation:burst linear forwards}
+@keyframes burst{to{transform:translateY(110vh) rotate(420deg)}}
+.burst p{position:absolute;left:24px;right:24px;top:36%;margin:0;padding:18px;text-align:center;font-size:1.5rem;font-weight:700;color:#fff;background:#13214f;border:3px solid var(--gold);border-radius:18px;animation:pop .4s ease-out,fade .6s ease-in 4.4s forwards}.burst p small{display:block;font-size:.95rem;color:#f0cf74}
+@keyframes pop{from{transform:scale(.6)}}@keyframes fade{to{opacity:0}}
 </style>
 
 <div class="wrap">
