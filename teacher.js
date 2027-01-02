@@ -54,24 +54,61 @@ traffic light: もいい = সবুজ, はいけない = লাল।|＿も �
 তীর আঁকুন: くれます (আমার দিকে ←), あげます (বাইরে →)।|ともだちが ＿ くれました。|てつだって (সাহায্য করে), おしえて (শিখিয়ে), まって (অপেক্ষা করে)|বন্ধু আমাকে ছাতা দিল।|ともだちが わたしに かさを くれました。
 たら = "হলে", ても = "হলেও"। একই বাক্য দুইভাবে বলান।|あめが ふったら、＿。|いきません (যাব না), うちに います (বাসায় থাকব), かさを かします (ছাতা দেব)|বৃষ্টি হলেও যাব।|あめが ふっても、いきます。`.split('\n').map(x=>x.split('|'));
 
+// opening story or question | one line to remember
+const STORY=`নতুন জায়গায় গেলে প্রথমে কী বলেন? নিজের পরিচয় দিয়ে class শুরু করুন।|AはBです = A হলো B
+টেবিলে ৩টা জিনিস রাখুন, না বলে শুধু আঙুল দিয়ে দেখান।|こ কাছে আমার · そ কাছে আপনার · あ দূরে · ど কোনটা
+"ধরুন আপনি জাপানে প্রথম দিন, toilet খুঁজছেন। কী বলবেন?"|ここ・そこ・あそこ・どこ, দাম = いくら
+ঘড়ি দেখিয়ে: "এখন কয়টা? আপনি কয়টায় ওঠেন?"|করি ます · করি না ません · করেছি ました · করিনি ませんでした
+মানচিত্রে বাড়ি থেকে school-এর পথ আঁকুন।|কোথায় へ · কিসে で · কার সাথে と
+অভিনয় করে খান, পান করুন; student কাজটা আন্দাজ করবে।|কী を + করি
+একটা কলম উপহার দিন, তারপর ফেরত নিন। "কী হলো?"|দিই あげます · পাই もらいます
+একটা বড় আর একটা ছোট জিনিস পাশাপাশি ধরুন।|い-adj: くない · な-adj: じゃありません
+নিজের পছন্দের খাবার বলুন, তারপর জিজ্ঞেস করুন "আপনার?"|পছন্দ আর পারার জিনিসে が · কারণ から
+একটা জিনিস লুকিয়ে রাখুন, student প্রশ্ন করে খুঁজবে।|প্রাণ আছে います · নেই あります
+"দোকানে ৩টা আপেল চাই, কীভাবে বলবেন?"|জিনিস を + সংখ্যা + ください
+গতকালের আর আজকের আবহাওয়ার তুলনা করুন।|অতীত かったです / でした · চেয়ে より
+"১ কোটি টাকা পেলে কী চান, কী করতে চান?"|জিনিস ほしい · কাজ たい
+একটা একটা করে নির্দেশ দিন: দাঁড়ান, বসুন, লিখুন।|て রূপ + ください = করুন · います = করছি
+class-এর নিয়ম দিয়ে শুরু: কী করা যাবে, কী যাবে না?|てもいい = যাবে · てはいけない = যাবে না
+নিজের সকাল থেকে class পর্যন্ত এক নিঃশ্বাসে বলুন।|て দিয়ে গাঁথুন, শেষে কাল ঠিক করুন
+ডাক্তারের অভিনয়: "ধূমপান করবেন না, ওষুধ খেতে হবে।"|ないで = করবেন না · なければ = করতেই হবে
+"আপনি কী কী পারেন?" বোর্ডে তালিকা করুন।|Dictionary রূপ + ことができる = পারি
+"কে কখনো সমুদ্র দেখেছেন?" হাত তুলতে বলুন।|た + ことがある = অভিজ্ঞতা আছে
+দুই বন্ধুর কথা আর অফিসের কথা পাশাপাশি অভিনয় করুন।|বন্ধু: সাধারণ রূপ · বড়: です/ます
+"আপনার মতে জাপানি কঠিন?" দিয়ে বিতর্ক শুরু করুন।|মত と思う · কথা と言う
+class-এর কাউকে বর্ণনা করুন, student চিনবে।|বর্ণনা আগে, noun পরে
+"ছোটবেলায় / রাস্তা পার হওয়ার সময়..." গল্প বলুন।|とき = যখন · と = করলেই
+আজ কে আপনাকে কী সাহায্য করেছে, তা বলুন।|আমার দিকে くれる · বাইরে あげる · আমি পাই もらう
+"যদি লটারি জেতেন?" সবাইকে জিজ্ঞেস করুন।|たら = হলে · ても = হলেও`.split('\n').map(x=>x.split('|'));
+
 const WEEKS=[['১-২','হিরাগানা, কাতাকানা, অভিবাদন',10],['৩-৪','Lesson ১-৫',10],['৫-৬','Lesson ৬-১০',10],['৭-৮','Lesson ১১-১৫',10],['৯-১০','Lesson ১৬-২০',10],['১১-১২','Lesson ২১-২৫',10],['১৩','Revision আর mock test',5]];
 const tnum=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const isOpen=()=>{try{return localStorage.getItem('teacher')===TKEY}catch(e){return window.tOpen===true}};
 const table=rows=>`<table class="tt">${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
-function lessonPlan(l,n){const [goal,how,err,act]=PLAN[n],[trick,drill,words,ask,ans]=EASY[n],test=n%5===4&&n<24,g=l.g.map(x=>x[0]);
+function lessonPlan(l,n){const [goal,how,err,act]=PLAN[n],[trick,drill,words,ask,ans]=EASY[n],[story,key]=STORY[n],test=n%5===4&&n<24;
+const ex=list=>list.map(x=>`<button class="line" data-say="${x[2].replace(/"/g,'')}"><b class="ja">${x[0]}</b><br><span class="ja">${x[2]}</span><small>${x[3]}<br>${x[1]}</small></button>`).join('');
+const vocab=l.w.split(';').map(x=>x.split('|')),step=(k,t,m,body)=>`<div class="step"><h4><i>${k}</i><span>${t}</span><small>${m} মিনিট</small></h4>${body}</div>`;
 return `<details class="box"><summary>Lesson ${tnum(n+1)}: ${l.t}</summary>
-<p><b>লক্ষ্য:</b> ${goal}</p><p><b>কীভাবে বোঝাবেন:</b> ${how}</p><p><b>সাধারণ ভুল:</b> ${err}</p><p><b>Activity:</b> ${act}</p>
-<h3>💡 সহজে বোঝানোর কৌশল</h3><p>${trick}</p>
-<h3>📝 উদাহরণ (আগে বলুন, পরে student বলবে)</h3>${l.g.map(x=>`<button class="line" data-say="${x[2].replace(/"/g,'')}"><b class="ja">${x[0]}</b><br><span class="ja">${x[2]}</span><small>${x[3]}<br>${x[1]}</small></button>`).join('')}
-<h3>🔁 শব্দ বদলে বলা</h3><p class="ja">${drill}</p><p>${words}</p>
-<h3>✅ বুঝেছে কিনা যাচাই</h3><p>জিজ্ঞেস করুন: "<b>${ask}</b>" জাপানিতে কী হবে?</p><details><summary>উত্তর দেখুন</summary><p class="ja">${ans}</p></details>
-<h3>১ম দিন (৯০ মিনিট)</h3>${table([['১৫','আগের পড়া ঝালাই'],['৩০','নতুন শব্দ (প্রথম অর্ধেক বলা, বাকি অর্ধেক পড়া)'],['৩০',`Grammar: <span class="ja">${g.slice(0,3).join(' · ')}</span>`],['১৫','জোড়ায় বলার practice']])}
-<h3>২য় দিন (৯০ মিনিট)</h3>${table([['১৫','শব্দের ছোট পরীক্ষা'],['৩০',`Grammar: <span class="ja">${g.slice(3).join(' · ')}</span>`],['৩০','কথোপকথন, শোনা আর activity'],['১৫',test?`<b>Lesson ${tnum(n-3)}-${tnum(n+1)} পরীক্ষা</b>`:'কানজি আর lesson কুইজ']])}
-<p class="mute">বাড়ির কাজ: এই lesson-এর শব্দ আর কুইজ, সাথে Daily Club।</p>
+<p>🎯 <b>আজ student পারবে:</b> ${goal}</p>
+<div class="key"><small>📌 মনে রাখার সূত্র (বোর্ডের উপরে লিখে রাখুন)</small><b class="ja">${key}</b></div>
+<h3>১ম দিন</h3>
+${step('১','গল্প দিয়ে শুরু','১০',`<p>${story}</p>`)}
+${step('২','নতুন শব্দ','৩০',`<p class="mute">একবার শুনুন, সবাই তিনবার বলবে, তারপর অর্থ দেখে জাপানিটা জিজ্ঞেস করুন।</p><details><summary>${tnum(vocab.length)}টি শব্দ দেখুন</summary>${vocab.map(w=>`<button class="line" data-say="${w[1]||w[0]}"><span class="ja">${w[0]}</span><small>${w[2]}</small></button>`).join('')}</details>`)}
+${step('৩','সহজ করে বোঝান','৩৫',`<p>💡 ${trick}</p><p>${how}</p>${ex(l.g.slice(0,3))}`)}
+${step('৪','শব্দ বদলে বলা','১৫',`<p class="ja">${drill}</p><p>${words}</p>`)}
+<h3>২য় দিন</h3>
+${step('১','সূত্র মনে আছে?','১৫',`<p>বই বন্ধ রেখে সূত্রটা বলতে বলুন। তারপর ৫টা শব্দের ছোট পরীক্ষা।</p>`)}
+${step('২','বাকি grammar','২৫',ex(l.g.slice(3)))}
+${step('৩','কথোপকথন','২০',`<p class="mute">আগে শুনুন, তারপর জোড়ায় অভিনয়।</p>${l.c.map(c=>`<button class="line" data-say="${c[0].replace(/"/g,'')}"><span class="ja">${c[0]}</span><small>${c[1]}</small></button>`).join('')}`)}
+${step('৪','খেলা / Activity','২০',`<p>${act}</p>`)}
+${step('৫',test?`Lesson ${tnum(n-3)}-${tnum(n+1)} পরীক্ষা`:'যাচাই','১০',`<p>জাপানিতে বলুন: "<b>${ask}</b>"</p><details><summary>উত্তর দেখুন</summary><p class="ja">${ans}</p></details>`)}
+<p>⚠️ <b>সাধারণ ভুল:</b> ${err}</p>
+<p class="mute">🏠 বাড়ির কাজ: সূত্রটা খাতায় লিখে নিজের ৩টা বাক্য বানানো, lesson কুইজ আর Daily Club।</p>
 <div class="row"><button data-l="${n}">Lesson খুলুন</button></div></details>`}
 function teacherView(){
 if(!isOpen()){main.innerHTML=`<h2>Teacher 🔒</h2><div class="box"><p>এই পাতা শুধু teacher-দের জন্য।</p><input class="find" id="tpw" type="password" inputmode="numeric" aria-label="Password" placeholder="Password" autocomplete="off" autocapitalize="off"><div class="row"><button data-tin>ঢুকুন</button></div><p class="mute" id="terr" role="alert"></p></div>`;return}
 main.innerHTML=`<h2>Teacher Guide · N5</h2><div class="box"><p><b>৩ মাসের routine</b></p><p class="mute">সপ্তাহে ৫ দিন × ৯০ মিনিট = ৬৫টা class</p>${table([['<b>সপ্তাহ</b>','<b>কী পড়াবেন</b>','<b>Class</b>'],...WEEKS.map(w=>[w[0],w[1],tnum(w[2])])])}<p class="mute">Lesson ১৪-১৯ কঠিন। দরকার হলে ১৩তম সপ্তাহ থেকে ২-১ দিন সেখানে দিন।</p></div>
+<div class="box"><p><b>পড়ানোর ৫টা নিয়ম</b></p><ol><li><b>দেখান, তারপর বলুন।</b> জিনিস, ছবি আর অভিনয় দিয়ে শুরু।</li><li><b>আমি → আমরা → তুমি।</b> আগে আপনি বলবেন, পরে সবাই, শেষে একা।</li><li><b>Teacher কম, student বেশি বলবে।</b></li><li><b>১-৩-৭ নিয়ম:</b> পড়ানোর ১ দিন, ৩ দিন আর ৭ দিন পরে ২ মিনিট ঝালাই।</li><li><b>ভুলে বকা নয়।</b> সঠিকটা আবার বলে student-কে দিয়ে বলান।</li></ol></div>
 <h2>২৫টি lesson plan</h2>${L.map(lessonPlan).join('')}<div class="row"><button data-tout>🔒 বের হোন</button></div>`}
 async function teacherLogin(){const v=$('tpw').value.trim().toLowerCase();let h='';try{h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)))].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){}
 if(h!==TKEY){$('terr').textContent='Password মিলছে না। আবার চেষ্টা করুন।';return}
