@@ -119,6 +119,7 @@ button:disabled{opacity:.6}
 @keyframes burst{to{transform:translateY(110vh) rotate(420deg)}}
 .burst p{position:absolute;left:24px;right:24px;top:36%;margin:0;padding:18px;text-align:center;font-size:1.5rem;font-weight:700;color:#fff;background:#13214f;border:3px solid var(--gold);border-radius:18px;animation:pop .4s ease-out,fade .6s ease-in 4.4s forwards}.burst p small{display:block;font-size:.95rem;color:#f0cf74}
 @keyframes pop{from{transform:scale(.6)}}@keyframes fade{to{opacity:0}}
+.tt{width:100%;border-collapse:collapse;font-size:.88rem;margin:6px 0}.tt td{border:1px solid var(--line);padding:5px 7px;vertical-align:top}.tt td:first-child{white-space:nowrap}details h3{font-size:.95rem;margin:12px 0 0}details summary{line-height:1.5}
 </style>
 
 <div class="wrap">
@@ -131,6 +132,7 @@ button:disabled{opacity:.6}
 <script src="lessons-2.js"></script>
 <script src="lessons-3.js"></script>
 <script src="club.js"></script>
+<script src="teacher.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 let U,tm;
@@ -165,7 +167,7 @@ else{o+=c=='～'?'~':c=='？'?'?':c;v=''}}
 return o}
 const TALK=[["お名前は何ですか。","ওনামাএ ওয়া নান দেসু কা","আপনার নাম কী?","リナと申します。","রিনা তো মোশিমাসু","আমার নাম রিনা।"],["お国はどちらですか。","ওকুনি ওয়া দোচিরা দেসু কা","আপনার দেশ কোথায়?","バングラデシュです。","বাংগুরাদেশু দেসু","বাংলাদেশ।"],["おいくつですか。","ওইকুৎসু দেসু কা","আপনার বয়স কত?","二十三歳です。","নিজূসানসাই দেসু","তেইশ বছর।"],["どうして日本へ行きたいですか。","দোওশিতে নিহোন এ ইকিতাই দেসু কা","কেন জাপানে যেতে চান?","日本の技術を勉強したいです。","নিহোন নো গিজুৎসু ও বেনকিও শিতাই দেসু","জাপানের প্রযুক্তি শিখতে চাই।"],["体は丈夫ですか。","কারাদা ওয়া জোওবু দেসু কা","আপনার স্বাস্থ্য কি ভালো?","はい、丈夫です。","হাই, জোওবু দেসু","হ্যাঁ, ভালো।"],["何か質問はありますか。","নানি কা শিৎসুমোন ওয়া আরিমাসু কা","কোনো প্রশ্ন আছে?","仕事の時間を教えてください。","শিগোতো নো জিকান ও ওশিএতে কুদাসাই","কাজের সময়টা বলবেন।"]];
 const WORK=rows("現場|げんば|কাজের site;安全|あんぜん|নিরাপত্তা;危ない|あぶない|বিপজ্জনক;注意|ちゅうい|সাবধান;ヘルメット|ヘルメット|হেলমেট;安全帯|あんぜんたい|safety belt;足場|あしば|মাচা (scaffolding);道具|どうぐ|যন্ত্রপাতি;材料|ざいりょう|কাঁচামাল;掃除|そうじ|পরিষ্কার করা;休憩|きゅうけい|বিরতি;残業|ざんぎょう|ওভারটাইম;おはようございます|おはようございます|সুপ্রভাত;お疲れ様です|おつかれさまです|কাজের শেষে বা দেখা হলে সৌজন্য;わかりました|わかりました|বুঝেছি;もう一度お願いします|もういちどおねがいします|আরেকবার বলবেন");
-const tabs={home:"হোম",lessons:"লেসন",vocab:"শব্দ",listen:"শোনা",mock:"পরীক্ষা",progress:"অগ্রগতি",review:"ভুলের খাতা",write:"লেখা",grammar:"ব্যাকরণ",kanji:"কানজি",reading:"পড়া",kana:"কানা",talk:"কথা ও কাজ",join:"ভর্তি",practice:"Practice",more:"More",n4:"N4",search:"Search",daily:"Daily Club",quiz:"সব শব্দের কুইজ"};
+const tabs={home:"হোম",lessons:"লেসন",vocab:"শব্দ",listen:"শোনা",mock:"পরীক্ষা",progress:"অগ্রগতি",review:"ভুলের খাতা",write:"লেখা",grammar:"ব্যাকরণ",kanji:"কানজি",reading:"পড়া",kana:"কানা",talk:"কথা ও কাজ",join:"ভর্তি",practice:"Practice",more:"More",n4:"N4",search:"Search",daily:"Daily Club",teacher:"Teacher",quiz:"সব শব্দের কুইজ"};
 let script=H,i=0,open=false,q,score=0,total=0,best=0;
 try{best=+localStorage.getItem('best')||0}catch(e){}
 const main=$('main');
@@ -185,9 +187,10 @@ const READ=[
 let wset='H',wi=0,wguide=true;
 const IC={"home": "<path d=\"M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6\"/>", "lessons": "<path d=\"M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14\"/>", "kana": "<path d=\"M5 7h9M9 4c0 7-1 12-4 15M7 13c3-3 9-3 9 2s-5 5-7 4M17 6l3 3\"/>", "kanji": "<path d=\"M12 3v3M4 6h16M8 10h8M7 14h10M12 10v11M12 16l-6 5M12 16l6 5\"/>", "vocab": "<path d=\"M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>", "grammar": "<path d=\"M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5\"/>", "listen": "<path d=\"M4 15v-3a8 8 0 0 1 16 0v3M4 15a2 2 0 0 1 4 0v3a2 2 0 0 1-4 0zM16 15a2 2 0 0 1 4 0v3a2 2 0 0 1-4 0z\"/>", "talk": "<path d=\"M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3\"/>", "reading": "<circle cx=\"6.5\" cy=\"14\" r=\"3.5\"/><circle cx=\"17.5\" cy=\"14\" r=\"3.5\"/><path d=\"M10 14q2-2 4 0M3 14l3-8M21 14l-3-8\"/>", "mock": "<path d=\"M8 4H5v17h14V4h-3M9 3h6v4H9zM8.5 14l2.5 2.5 5-5\"/>", "write": "<path d=\"M4 20l1-5L16 4l4 4L9 19zM14 6l4 4\"/>", "review": "<path d=\"M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5\"/>", "progress": "<path d=\"M4 20h16M7 17v-5M12 17V6M17 17v-8\"/>", "practice": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\"/><path d=\"M12 12h.01\"/>", "more": "<path d=\"M5 12h.01M12 12h.01M19 12h.01\" stroke-width=\"3\"/>", "speaker": "<path d=\"M4 9h4l5-4v14l-5-4H4zM17 9q3 3 0 6M19.500 6.500q5 5.500 0 11\"/>", "layers": "<path d=\"m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5\"/>"};
 IC.daily='<path d="M12 3c1 4 6 5 6 10a6 6 0 0 1-12 0c0-2 1-4 3-5 0 2 1 3 2 3 0-3-1-5 1-8z"/>';
+IC.teacher='<path d="M6 10V7a6 6 0 0 1 12 0v3M5 10h14v11H5zM12 14v3"/>';
 const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 const BAR={home:'Home',lessons:'Lessons',practice:'Practice',mock:'Test',more:'More'};
-const GROUP={daily:'practice',lesson:'lessons',n4:'lessons',listen:'practice',talk:'practice',reading:'practice',write:'practice',review:'practice',kana:'more',kanji:'more',vocab:'more',quiz:'more',grammar:'more',progress:'more',search:'more'};
+const GROUP={teacher:'more',daily:'practice',lesson:'lessons',n4:'lessons',listen:'practice',talk:'practice',reading:'practice',write:'practice',review:'practice',kana:'more',kanji:'more',vocab:'more',quiz:'more',grammar:'more',progress:'more',search:'more'};
 const doneCount=()=>L.filter((l,n)=>done[n]).length;
 const menu=list=>'<div class="menu">'+list.map(([k,t,d])=>`<button data-t="${k}">${ic(k)}<span><b>${t}</b><small>${d}</small></span>›</button>`).join('')+'</div>';
 function homeTop(){
@@ -204,8 +207,9 @@ const views={
 kana(){main.innerHTML=`<div class="row"><button data-s="H" aria-pressed="${script==H}">হিরাগানা</button><button data-s="K" aria-pressed="${script==K}">কাতাকানা</button></div><h2>৪৬টি মূল অক্ষর</h2><div class="grid">${[...script].map((c,n)=>c=='-'?'<span></span>':tile(c,R[n])).join('')}</div>`},
 home(){main.innerHTML=homeTop()+`<h2 class="head">${ic('layers')}Start Learning</h2><div class="tiles">`+[['lessons','Lessons','レッスン'],['kana','Kana','ひらがな・カタカナ'],['kanji','Kanji','漢字'],['vocab','Vocabulary','単語'],['grammar','Grammar','文法'],['listen','Listening','聴解'],['talk','Speaking','会話'],['reading','Reading','読解'],['mock','Mock Test','模擬試験']].map((x,n)=>`<button class="c${n%9}" data-t="${x[0]}"><i>${ic(x[0])}</i><b>${x[1]}</b><small class="ja">${x[2]}</small></button>`).join('')+'</div>'+daily()},
 daily(){clubView()},
+teacher(){teacherView()},
 practice(){main.innerHTML='<h2>Practice · れんしゅう</h2>'+menu([['daily','Daily Club','দিনে ৫টা বাক্য, streak 🔥 '+bnNum(streak())],['listen','Listening','বাক্য শুনে অর্থ বাছুন'],['talk','Speaking','ইন্টারভিউ ও কাজের জাপানি'],['reading','Reading','পড়ে প্রশ্নের উত্তর দিন'],['write','Writing','আঙুল দিয়ে কানা ও কানজি লিখুন'],['quiz','Word Quiz','সব শব্দ থেকে কুইজ'],['review','ভুলের খাতা',miss().length+'টি প্রশ্ন বাকি']])},
-more(){main.innerHTML='<h2>More</h2>'+menu([['progress','My Progress',doneCount()+' / ২৫ lesson শেষ'],['kana','Kana','হিরাগানা ও কাতাকানা'],['kanji','Kanji','N5 কানজি'],['vocab','Vocabulary','শব্দ শেখা'],['grammar','Grammar','বাংলায় ব্যাখ্যা'],['search','Search','শব্দ ও lesson খুঁজুন']])+'<button id="vtest">🔊 শব্দ পরীক্ষা</button><p class="mute" style="text-align:center;margin-top:12px">সম্পূর্ণ ফ্রি। কোনো account লাগে না।<br>অগ্রগতি শুধু আপনার এই ফোনে থাকে।</p>'},
+more(){main.innerHTML='<h2>More</h2>'+menu([['progress','My Progress',doneCount()+' / ২৫ lesson শেষ'],['kana','Kana','হিরাগানা ও কাতাকানা'],['kanji','Kanji','N5 কানজি'],['vocab','Vocabulary','শব্দ শেখা'],['grammar','Grammar','বাংলায় ব্যাখ্যা'],['search','Search','শব্দ ও lesson খুঁজুন'],['teacher','Teacher','শুধু teacher-দের জন্য']])+'<button id="vtest">🔊 শব্দ পরীক্ষা</button><p class="mute" style="text-align:center;margin-top:12px">সম্পূর্ণ ফ্রি। কোনো account লাগে না।<br>অগ্রগতি শুধু আপনার এই ফোনে থাকে।</p>'},
 n4(){main.innerHTML='<h2>JLPT N4 Course</h2><div class="box"><p><b>N4-এর lesson এখনো তৈরি হয়নি। শীঘ্রই আসছে।</b></p><p class="mute">ততদিন N5-এর ২৫টি lesson শেষ করুন।</p><div class="row"><button data-t="lessons">N5 lesson খুলুন</button></div></div>'},
 search(){main.innerHTML='<h2>Search</h2><input class="find" id="find" type="search" aria-label="খুঁজুন" placeholder="যেমন: পানি, たべる, て রূপ" autocomplete="off"><div id="found">'+found('')+'</div>';$('find').oninput=e=>$('found').innerHTML=found(e.target.value)},
 vocab(){main.innerHTML='<h2>শব্দ শেখা</h2><p class="mute">শব্দে চাপ দিলে উচ্চারণ শোনা যাবে।</p><button data-t="quiz">সব শব্দের কুইজ দিন</button>'+L.map((l,n)=>`<h2>Lesson ${n+1}: ${l.t}</h2>`+W[n].map(w=>`<button class="line" data-say="${w[1]}"><span class="ja">${w[0]}</span>　${bn(w[1])}<small><span class="ja">${w[1]}</span> · ${w[2]}</small></button>`).join('')).join('')},
